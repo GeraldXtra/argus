@@ -1,0 +1,14 @@
+{
+  "name": "argus",
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "baseline": "node baseline/run.js",
+    "agent": "node agent/run.js",
+    "eval": "node eval/run.js",
+    "all": "npm run baseline && npm run agent && npm run eval"
+  }
+}
