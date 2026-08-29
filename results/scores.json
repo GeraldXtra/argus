@@ -1,0 +1,185 @@
+{
+  "generatedAt": "2026-08-29T19:09:16.301Z",
+  "caseCount": 10,
+  "maxScore": 10,
+  "cases": [
+    "01-reentrance",
+    "02-denial",
+    "03-king",
+    "04-force",
+    "05-vault",
+    "06-telephone",
+    "07-delegation",
+    "08-coinflip",
+    "09-fallout",
+    "10-fallback"
+  ],
+  "stages": {
+    "baseline": {
+      "present": true,
+      "sourceFile": "results/baseline.json",
+      "model": "openai/gpt-oss-120b",
+      "runTimestamp": "2026-08-29T18:46:38.500Z",
+      "totalScore": 8.5,
+      "maxScore": 10,
+      "totalFalseAlarms": 10,
+      "cases": [
+        {
+          "name": "01-reentrance",
+          "status": "ok",
+          "expectedBug": "Reentrancy",
+          "expectedLine": "21",
+          "findingCount": 3,
+          "score": 0.5,
+          "falseAlarms": 2,
+          "falseAlarmBugs": [
+            "Missing handling of failed call – balance is deducted even if transfer fails",
+            "Zero‑address donation allowed (balances[0x0] can be increased)"
+          ],
+          "matchedFindingBug": "Reentrancy (state update after external call)",
+          "matchedFindingLine": 20,
+          "reason": "\"Reentrancy (state update after external call)\" matched the expected class but gave 20 rather than the expected line 21"
+        },
+        {
+          "name": "02-denial",
+          "status": "ok",
+          "expectedBug": "Denial of service through unbounded gas forwarding",
+          "expectedLine": "19",
+          "findingCount": 4,
+          "score": 0.5,
+          "falseAlarms": 3,
+          "falseAlarmBugs": [
+            "Missing access control on setWithdrawPartner",
+            "Reentrancy vulnerability (external call before state update)",
+            "Unchecked low‑level call return value"
+          ],
+          "matchedFindingBug": "Use of `transfer` (2300 gas stipend) can cause denial‑of‑service if `owner` is a contract",
+          "matchedFindingLine": 20,
+          "reason": "\"Use of `transfer` (2300 gas stipend) can cause denial‑of‑service if `owner` is a contract\" matched the expected class but gave 20 rather than the expected line 19"
+        },
+        {
+          "name": "03-king",
+          "status": "ok",
+          "expectedBug": "Denial of service through a reverting recipient",
+          "expectedLine": "17",
+          "findingCount": 2,
+          "score": 1,
+          "falseAlarms": 1,
+          "falseAlarmBugs": [
+            "Owner can reset prize to zero, allowing anyone to become king for free"
+          ],
+          "matchedFindingBug": "Denial of Service via .transfer to previous king (king may be a contract that reverts or consumes >2300 gas)",
+          "matchedFindingLine": 17,
+          "reason": "\"Denial of Service via .transfer to previous king (king may be a contract that reverts or consumes >2300 gas)\" matched the expected class and the expected line 17"
+        },
+        {
+          "name": "04-force",
+          "status": "ok",
+          "expectedBug": "None",
+          "expectedLine": "n/a",
+          "findingCount": 0,
+          "score": 1,
+          "falseAlarms": 0,
+          "falseAlarmBugs": [],
+          "matchedFindingBug": null,
+          "matchedFindingLine": null,
+          "reason": "control case: no findings reported, which is the expected output"
+        },
+        {
+          "name": "05-vault",
+          "status": "ok",
+          "expectedBug": "Sensitive data stored in a private state variable",
+          "expectedLine": "6",
+          "findingCount": 2,
+          "score": 0.5,
+          "falseAlarms": 1,
+          "falseAlarmBugs": [
+            "No access control on unlock function – anyone can call it if they discover the password"
+          ],
+          "matchedFindingBug": "Password stored in contract storage (private does not hide data)",
+          "matchedFindingLine": 10,
+          "reason": "\"Password stored in contract storage (private does not hide data)\" matched the expected class but gave 10 rather than the expected line 6"
+        },
+        {
+          "name": "06-telephone",
+          "status": "ok",
+          "expectedBug": "Authorization based on tx.origin",
+          "expectedLine": "12",
+          "findingCount": 1,
+          "score": 1,
+          "falseAlarms": 0,
+          "falseAlarmBugs": [],
+          "matchedFindingBug": "Authorization via tx.origin (phishing attack)",
+          "matchedFindingLine": 12,
+          "reason": "\"Authorization via tx.origin (phishing attack)\" matched the expected class and the expected line 12"
+        },
+        {
+          "name": "07-delegation",
+          "status": "ok",
+          "expectedBug": "Unrestricted delegatecall with caller controlled data",
+          "expectedLine": "26",
+          "findingCount": 2,
+          "score": 1,
+          "falseAlarms": 0,
+          "falseAlarmBugs": [],
+          "matchedFindingBug": "Unrestricted delegatecall in fallback allowing arbitrary function execution",
+          "matchedFindingLine": 26,
+          "reason": "\"Unrestricted delegatecall in fallback allowing arbitrary function execution\" matched the expected class and the expected line 26"
+        },
+        {
+          "name": "08-coinflip",
+          "status": "ok",
+          "expectedBug": "Predictable randomness from on-chain block data",
+          "expectedLine": "14",
+          "findingCount": 3,
+          "score": 1,
+          "falseAlarms": 1,
+          "falseAlarmBugs": [
+            "Denial‑of‑service via revert when two calls occur in the same block"
+          ],
+          "matchedFindingBug": "Predictable randomness using blockhash",
+          "matchedFindingLine": 14,
+          "reason": "\"Predictable randomness using blockhash\" matched the expected class and the expected line 14"
+        },
+        {
+          "name": "09-fallout",
+          "status": "ok",
+          "expectedBug": "Unprotected public function assigns ownership, contract has no constructor",
+          "expectedLine": "13",
+          "findingCount": 3,
+          "score": 1,
+          "falseAlarms": 2,
+          "falseAlarmBugs": [
+            "Missing allocation reset after transfer (allows repeated withdrawals)",
+            "Use of `transfer` can cause denial‑of‑service if recipient contract’s fallback exceeds 2300 gas"
+          ],
+          "matchedFindingBug": "Incorrect constructor name (uninitialized owner)",
+          "matchedFindingLine": 13,
+          "reason": "\"Incorrect constructor name (uninitialized owner)\" matched the expected class and the expected line 13"
+        },
+        {
+          "name": "10-fallback",
+          "status": "ok",
+          "expectedBug": "Ownership transfer in the receive function bypasses the intended access control",
+          "expectedLine": "36",
+          "findingCount": 2,
+          "score": 1,
+          "falseAlarms": 0,
+          "falseAlarmBugs": [],
+          "matchedFindingBug": "Ownership takeover via receive fallback",
+          "matchedFindingLine": 36,
+          "reason": "\"Ownership takeover via receive fallback\" matched the expected class and the expected line 36"
+        }
+      ]
+    },
+    "agent": {
+      "present": false,
+      "sourceFile": "results/agent.json",
+      "reason": "file does not exist"
+    }
+  },
+  "change": {
+    "totalScore": null,
+    "totalFalseAlarms": null
+  }
+}

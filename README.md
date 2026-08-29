@@ -65,6 +65,8 @@ These were fixed before the first run, not chosen after seeing results.
 
 **Also measured:** human review time per contract, and API cost per contract.
 
+**Every case is scored, including failures.** A case where the model returned unparseable output, or where the API call failed after retries, is recorded as such and counts against the score. It is not excluded and not rerun until it passes.
+
 **What a good result looks like**, defined in advance: the agent finds a clear majority of the documented vulnerabilities, reports no finding on the control case, and does so at a cost per contract low enough to run on every change rather than occasionally.
 
 ## The baseline
@@ -79,18 +81,29 @@ The exact prompt text sent to the baseline is:
 
 **The agent sends the same instruction.** Any improvement it shows comes from the tools and verification built around that instruction, not from a better-worded request. This keeps the comparison honest.
 
-Both share `lib/llm.js`, so both use the same pinned model version and the same temperature.
+Both share `lib/llm.js`, so both use the same pinned model, the same temperature and the same retry behaviour. The baseline never reads `answer.md`.
 
 ## How to run it
 
-Requirements: Node 18 or higher, and a free-tier API key.
+Requirements: Node 18 or higher, and a free Groq API key from `console.groq.com`. No credit card needed.
+
+There are no npm dependencies. Nothing to install.
+
+The key is read from the environment only. Set it in your shell before running:
+
+**PowerShell**
 
 ```
-npm install
-copy .env.example .env
+$env:LLM_API_KEY = "your-key-here"
 ```
 
-Put your key in `.env` as `LLM_API_KEY`. Get one free, with no card, from Google AI Studio or Groq.
+**bash**
+
+```
+export LLM_API_KEY="your-key-here"
+```
+
+This lasts for that terminal session only. Open a new terminal and you set it again. The repository contains a `.env.example` naming the variable, but nothing in the code reads a `.env` file, by design, so the variable must be exported rather than written to a file.
 
 Then:
 
@@ -108,23 +121,38 @@ npm run agent
 npm run eval
 ```
 
-Results are written to `results/`. Readable per-case trajectories are written to `trajectories/`.
+Results are written to `results/`. Readable per-case trajectories are written to `trajectories/`, for the baseline as well as the agent.
+
+Runs are resumable. If a run is interrupted, rerunning it serves completed cases from `.cache/` and only calls the API for the ones still outstanding.
 
 Full setup instructions for a clean machine are in `REPRODUCE.md`.
+
+### If a run fails immediately
+
+**HTTP 404 on every case.** The model ID has been retired. Provider model IDs go stale on the order of months. The error body usually names the replacement. Change the `MODEL` constant in `lib/llm.js`. The current list is at `console.groq.com/docs/models`.
+
+**HTTP 429 on every case.** You are over the free-tier rate limit. Raise `REQUEST_DELAY_MS` in `lib/llm.js`. The free tier is capped on requests per minute and, more restrictively, on tokens per minute.
+
+**Error naming `LLM_API_KEY`.** The variable is not set in this terminal. See above.
+
+Both failure modes are recorded per case in `results/` rather than crashing the run, so a partial failure still produces a results file you can inspect.
 
 ## Repository layout
 
 ```
 cases/         ten case folders, each with contract.sol and answer.md
-lib/           shared API client, logger and cache used by both stages
+lib/           shared API client used by both stages
 baseline/      the simple one-prompt baseline
 agent/         the agent
 prompts/       the instruction files that shape the agent
 eval/          scoring, run identically against both stages
 results/       per-case results and the comparison table
-trajectories/  readable logs of what the agent did on each case
-logs/          raw run logs, not committed
+trajectories/  readable per-case logs for both the baseline and the agent
+.cache/        per-case reply cache so a run resumes after a crash, not committed
 ```
+
+The cache is keyed on the case name, the model, the sampling settings and a hash of
+the prompt. Changing any of those misses the cache rather than serving a stale reply.
 
 ## Evaluation and results
 
@@ -139,7 +167,9 @@ logs/          raw run logs, not committed
 
 Human review time is a single-sample estimate, timed on one case reviewed by hand.
 
-**Reliability.** Temperature is pinned to 0 and the model version is pinned in `lib/llm.js`. The evaluation was run twice. [FILL: both scores, and whether they differed.]
+API cost is zero in money terms on the free tier. It is reported in tokens per contract, which is the number that would convert to cost on a paid tier.
+
+**Reliability.** Temperature is pinned to 0 and the model is pinned in `lib/llm.js`. The evaluation was run twice. [FILL: both scores, and whether they differed.]
 
 The complete per-case table, including every case both stages got wrong, is in `results/`. No score in this document is reported without the underlying case data behind it.
 
@@ -151,7 +181,7 @@ See `CHANGELOG.md` for the full table, including experiments that were tried and
 
 ## Main failure mode
 
-[FILL AFTER RUN. The one thing that went wrong most consistently, described concretely, with the case it showed up on.]
+[FILL AFTER RUN. The one thing that went wrong most consistently in the agent's output, described concretely, with the case it showed up on.]
 
 ## Hot take
 
@@ -165,6 +195,8 @@ Its output is a recommendation for a human reviewer, not a verdict. Every findin
 
 All test contracts are public practice material. No live protocol, no named project, and no private code was used or analysed.
 
+The API key is read from the environment and never written to `results/`, `trajectories/`, `.cache/` or any log line. Error bodies pass through a redaction step before being recorded.
+
 ## Licensing
 
 The contracts in `cases/` are from [OpenZeppelin Ethernaut](https://github.com/OpenZeppelin/ethernaut), MIT licensed, unmodified, with SPDX headers intact.
@@ -173,7 +205,7 @@ Expected findings are sourced from [the-ethernaut-solutions](https://github.com/
 
 Using one source for all ten keeps the methodology consistent and lets a judge verify every expected finding in one place.
 
-Model provider and version are pinned in `lib/llm.js` and recorded in `REPRODUCE.md`. Both are used within their free-tier terms of service.
+Inference runs on Groq's free developer tier, within its published terms of service. The model and version are pinned in `lib/llm.js` and recorded in `REPRODUCE.md`.
 
 ## Notes on the answer key
 

@@ -3,3 +3,4 @@ node_modules/
 .cache/
 logs/*
 !logs/.gitkeep
+resume-session.txt
