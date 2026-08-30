@@ -85,9 +85,11 @@ One API call per contract with one plain instruction. No tools, no iteration, no
 
 It is deliberately weak and it stays that way. Improving the baseline would shrink the measured difference and misrepresent what the agent contributes.
 
-The exact instruction sent is:
+Nobody types anything at run time. The instruction is fixed in `prompts/01-find.md` and the script sends it automatically, once per contract, with the contract source appended. It reads:
 
 > Review this Solidity contract for security vulnerabilities. For each one, give the vulnerability name, the line number, and the severity. Reply as a JSON array of objects with keys: bug, line, severity. If there are no vulnerabilities, reply with an empty array.
+
+I wrote that wording before the first run and have not changed it since, because changing it after seeing results would make every number before and after it incomparable.
 
 The baseline reads `contract.sol` only. It never reads `answer.md`.
 
@@ -102,6 +104,18 @@ The agent sends that same instruction, from the same file, and then verifies wha
 The pass one instruction is read from `prompts/01-find.md` at runtime rather than duplicated in the code, so the baseline and the agent cannot drift apart. Any improvement the agent shows has to come from verification, not from a better worded question.
 
 This design follows from the baseline result. Recall was already high. What the output lacked was any reason to trust an individual line of it.
+
+### Why verification and not the other five
+
+The brief lists six capabilities a solution might use: better context, better tools, memory, verification, skills, and orchestration across several agents. I used one of them. Here is why the other five are absent, since a missing component should be a decision rather than an oversight.
+
+**Memory** has nothing to carry. Each contract is scored on its own and nothing learned on case three should influence case seven. Carrying state between cases would contaminate the evaluation rather than improve it.
+
+**Orchestration across several agents** would have added moving parts without adding judgement. The bottleneck here was never throughput or task decomposition. It was that I could not tell which of twenty two findings to trust.
+
+**Better tools** is the one I genuinely wanted, and it is the one I most regret leaving out. Giving the agent a Solidity compiler or a static analyser to run would almost certainly beat what I built. I left it out because the baseline gets one model call and nothing else, and handing the agent a compiler would mean I was measuring a compiler rather than a design choice. That difference is too large to explain away in a fairness note. With more than a day I would build a second baseline that also has the tools, and compare within that pair.
+
+**Verification** was the right one for what the baseline actually got wrong. Recall was already 8.5 out of 10. The failure was precision, and precision is exactly what a second look at each claim is for.
 
 One instruction in the verification prompt is worth pointing out before you read the results, because it shaped them. The prompt tells the verifier that if it genuinely cannot decide, it should answer confirmed, on the reasoning that a claim wrongly kept costs less than a real vulnerability wrongly deleted. That is a deliberate bias toward keeping findings, and it pulls against the thing I was trying to measure. I left it in because a verifier that silently deletes real bugs is worse than one that leaves noise in, but it is a choice and it belongs in the open rather than buried in a prompt file.
 
