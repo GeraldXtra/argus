@@ -1,0 +1,5 @@
+$env:LLM_API_KEY = "gsk_your_key_here"
+
+echo $env:LLM_API_KEY
+
+"$($env:LLM_API_KEY.Substring(0,8))... ($($env:LLM_API_KEY.Length) chars)"
