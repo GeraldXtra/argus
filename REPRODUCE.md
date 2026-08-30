@@ -87,20 +87,28 @@ The baseline and the agent read `contract.sol` only. Neither reads `answer.md`. 
 
 A successful run exits 0 even if individual cases failed, because a failed case is a result rather than a crash. It exits non zero only if the key was missing or nothing could be written.
 
-[FILL AFTER RUN: paste the final summary lines from a real run here, so a reader knows what success looks like on screen.]
+This is what the end of a successful evaluation looks like:
+
+```
+Baseline  8.5 / 10   false alarms: 10
+Agent     9.5 / 10   false alarms: 10
+Change    +1 score   false alarms: 0
+```
+
+Your numbers will not match exactly. The two stages disagreed on three cases out of ten across two runs at temperature 0, so expect the headline to move by up to a point in either direction. That is discussed in the README under Reliability.
 
 ## Versions
 
-|                           |                                                      |
-| ------------------------- | ---------------------------------------------------- |
-| Node                      | [FILL: output of `node --version`]                   |
-| npm                       | [FILL: output of `npm --version`]                    |
-| Provider                  | Groq, OpenAI compatible chat completions endpoint    |
-| Model                     | [FILL: the exact `MODEL` constant from `lib/llm.js`] |
-| Model verified working on | [FILL: the date you ran it]                          |
-| Temperature               | 0                                                    |
-| Max output tokens         | [FILL]                                               |
-| Dependencies              | none                                                 |
+|                           |                                                   |
+| ------------------------- | ------------------------------------------------- |
+| Node                      | v25.9.0                                           |
+| npm                       | 11.0.0                                            |
+| Provider                  | Groq, OpenAI compatible chat completions endpoint |
+| Model                     | openai/gpt-oss-120b                               |
+| Model verified working on | [FILL: the date you ran it]                       |
+| Temperature               | 0                                                 |
+| Max output tokens         | [FILL]                                            |
+| Dependencies              | none                                              |
 
 ## Runtime and cost
 
@@ -108,10 +116,13 @@ A successful run exits 0 even if individual cases failed, because a failed case 
 
 |                         | Baseline         | Agent            |
 | ----------------------- | ---------------- | ---------------- |
-| API calls for ten cases | 10               | [FILL]           |
-| Wall clock              | 128s             | [FILL]           |
-| Total tokens            | 9,853            | [FILL]           |
+| API calls for ten cases | 10               | 35               |
+| Wall clock              | 128s             | 389s             |
+| Prompt tokens           | 2,716            | 27,767           |
+| Output tokens           | 7,137            | 17,506           |
 | Money cost              | $0.00, free tier | $0.00, free tier |
+
+`npm run all` runs both stages plus the evaluation, so budget around nine minutes end to end on a first run. A second run costs nothing and finishes in about a second, because everything comes from `.cache/`.
 
 Runs are paced to stay inside the free tier, so most of the wall clock is deliberate waiting rather than inference. The gap between calls is set by `REQUEST_DELAY_MS` in `lib/llm.js` and can be lowered on a paid tier.
 
