@@ -101,18 +101,18 @@ Your numbers will not match exactly. The two stages disagreed on three cases out
 
 |                           |                                                   |
 | ------------------------- | ------------------------------------------------- |
-| Node                      | v25.9.0                                           |
-| npm                       | 11.0.0                                            |
+| Node                      | [FILL: output of `node --version`]                |
+| npm                       | [FILL: output of `npm --version`]                 |
 | Provider                  | Groq, OpenAI compatible chat completions endpoint |
-| Model                     | openai/gpt-oss-120b                               |
-| Model verified working on | [FILL: the date you ran it]                       |
+| Model                     | `openai/gpt-oss-120b`                             |
+| Model verified working on | 30 August 2026                                    |
 | Temperature               | 0                                                 |
-| Max output tokens         | [FILL]                                            |
+| Max output tokens         | 4096                                              |
 | Dependencies              | none                                              |
 
 ## Runtime and cost
 
-[FILL AFTER RUN]
+Measured on the run reported in the README, 30 August 2026.
 
 |                         | Baseline         | Agent            |
 | ----------------------- | ---------------- | ---------------- |

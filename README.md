@@ -207,17 +207,23 @@ The cache is keyed on the case name, the model, the sampling settings and a hash
 
 Both stages run against the same ten cases and are scored by the same script, which never sees which stage produced the findings it is scoring.
 
-| Metric                           | Baseline | Agent    | Change |
-| -------------------------------- | -------- | -------- | ------ |
-| Documented vulnerabilities found | 8.5 / 10 | 9.5 / 10 | +1.0   |
-| False alarms                     | 10       | 10       | 0      |
-| Total findings returned          | 22       | 22       | 0      |
-| API calls for ten cases          | 10       | 35       | +25    |
-| Wall clock                       | 128s     | 389s     | +261s  |
-| Tokens per contract              | 985      | 4,527    | +3,542 |
-| Human review time per contract   | [FILL]   | n/a      | [FILL] |
+| Metric                           | Baseline    | Agent    | Change    |
+| -------------------------------- | ----------- | -------- | --------- |
+| Documented vulnerabilities found | 8.5 / 10    | 9.5 / 10 | +1.0      |
+| False alarms                     | 10          | 10       | 0         |
+| Total findings returned          | 22          | 22       | 0         |
+| API calls for ten cases          | 10          | 35       | +25       |
+| Wall clock                       | 128s        | 389s     | +261s     |
+| Tokens per contract              | 985         | 4,527    | +3,542    |
+| Human review time per contract   | 1 min 7 sec | 39 sec   | see below |
 
 Both runs used `openai/gpt-oss-120b` at temperature 0. Every case in both stages returned parseable output and none failed.
+
+**On the human time row, do not read that as a time saving.** I timed myself on `06-telephone`, a sixteen line contract I had not studied. It took 1 minute 7 seconds and I found the bug correctly, which is 10 out of 10 on that case against the agent's 9.5 across the set. On a contract that size I am faster and more accurate than the tool I built.
+
+That number is a floor, not a benchmark. It is one sample. I assembled the answer key for this set, so I know these contracts better than any stranger would, and they are small teaching examples rather than production code. An expert reading a tiny familiar contract is close to the fastest this task ever gets.
+
+The case for something like Argus does not rest on beating that. It rests on contracts that run to hundreds of lines, on reviewers who did not write the code, and on the seventh review of the day rather than the first. None of that is what I measured here, so I am not going to claim it.
 
 The score went up by a point. The false alarm count did not move at all, and that is the part worth reading closely, because cutting false alarms was the whole reason I built the verification pass.
 
