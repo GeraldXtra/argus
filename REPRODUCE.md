@@ -101,8 +101,8 @@ Your numbers will not match exactly. The two stages disagreed on three cases out
 
 |                           |                                                   |
 | ------------------------- | ------------------------------------------------- |
-| Node                      | [FILL: output of `node --version`]                |
-| npm                       | [FILL: output of `npm --version`]                 |
+| Node                      | v25.9.0                                           |
+| npm                       | 11.0.0                                            |
 | Provider                  | Groq, OpenAI compatible chat completions endpoint |
 | Model                     | `openai/gpt-oss-120b`                             |
 | Model verified working on | 30 August 2026                                    |
