@@ -5,9 +5,9 @@
 - max output tokens: 4096
 - source: api
 - status: ok
-- elapsed: 10.80 s
+- elapsed: 11.68 s
 - prompt tokens: 332
-- output tokens: 978
+- output tokens: 1270
 - findings: 2
 
 ## Prompt sent
@@ -61,14 +61,14 @@ contract Fallback {
 ````text
 [
   {
-    "bug": "Ownership takeover via contribution comparison",
-    "line": 22,
-    "severity": "high"
+    "bug": "Ownership hijack via receive fallback – any address with a non‑zero contribution can become the contract owner by sending a plain transaction with ether",
+    "line": 36,
+    "severity": "critical"
   },
   {
-    "bug": "Ownership takeover via receive fallback",
-    "line": 36,
-    "severity": "high"
+    "bug": "Unrestricted ownership change in `contribute()` – if a contributor’s total exceeds the current owner’s contribution, ownership is transferred without any additional checks",
+    "line": 22,
+    "severity": "medium"
   }
 ]
 ````

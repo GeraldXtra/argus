@@ -9,9 +9,9 @@ survives reaches the findings below.
 - max output tokens: 4096
 - source: api
 - status: ok
-- elapsed: 29.66 s
+- elapsed: 31.42 s
 - prompt tokens: 2363
-- output tokens: 1547
+- output tokens: 1600
 - candidates from pass 1: 2
 - exact duplicates dropped: 0
 - candidates verified: 2
@@ -349,7 +349,7 @@ every other verdict.
 {
   "verdict": "rejected",
   "corrected_line": null,
-  "reason": "blockhash(block.number - 1) always refers to the most recent block, which is within the 256‑block window, so it never returns zero here."
+  "reason": "The contract uses blockhash of the immediate previous block, which is always within the 256‑block window, so it never returns zero and the described deterministic outcome does not occur."
 }
 ````
 
@@ -359,7 +359,7 @@ every other verdict.
 
 - verdict: rejected
 - corrected_line: null
-- reason: blockhash(block.number - 1) always refers to the most recent block, which is within the 256‑block window, so it never returns zero here.
+- reason: The contract uses blockhash of the immediate previous block, which is always within the 256‑block window, so it never returns zero and the described deterministic outcome does not occur.
 - outcome: dropped
 
 ## Final findings: 1

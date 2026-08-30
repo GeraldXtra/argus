@@ -5,9 +5,9 @@
 - max output tokens: 4096
 - source: api
 - status: ok
-- elapsed: 9.59 s
+- elapsed: 23.47 s
 - prompt tokens: 203
-- output tokens: 429
+- output tokens: 409
 - findings: 2
 
 ## Prompt sent
@@ -41,14 +41,14 @@ contract Vault {
 ````text
 [
   {
-    "bug": "Password stored in contract storage (private does not hide data)",
-    "line": 10,
-    "severity": "high"
+    "bug": "Password stored on-chain (private does not hide data)",
+    "line": 6,
+    "severity": "High"
   },
   {
-    "bug": "No access control on unlock function – anyone can call it if they discover the password",
+    "bug": "Front‑running / replay attack: password is passed in clear in a public transaction",
     "line": 13,
-    "severity": "medium"
+    "severity": "Medium"
   }
 ]
 ````

@@ -5,9 +5,9 @@
 - max output tokens: 4096
 - source: api
 - status: ok
-- elapsed: 10.55 s
+- elapsed: 11.25 s
 - prompt tokens: 334
-- output tokens: 850
+- output tokens: 956
 - findings: 3
 
 ## Prompt sent
@@ -62,19 +62,19 @@ contract Fallout {
 ````text
 [
   {
-    "bug": "Incorrect constructor name (uninitialized owner)",
+    "bug": "Incorrect constructor name allowing anyone to become owner",
     "line": 13,
-    "severity": "High"
+    "severity": "high"
   },
   {
-    "bug": "Missing allocation reset after transfer (allows repeated withdrawals)",
+    "bug": "Allocation not cleared after transfer, enabling repeated withdrawals (double‑spend)",
     "line": 29,
-    "severity": "High"
+    "severity": "high"
   },
   {
-    "bug": "Use of `transfer` can cause denial‑of‑service if recipient contract’s fallback exceeds 2300 gas",
+    "bug": "Use of `transfer` can cause denial‑of‑service if the recipient’s fallback reverts or exceeds gas stipend",
     "line": 29,
-    "severity": "Medium"
+    "severity": "low"
   }
 ]
 ````

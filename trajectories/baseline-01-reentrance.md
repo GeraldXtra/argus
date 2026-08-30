@@ -5,9 +5,9 @@
 - max output tokens: 4096
 - source: api
 - status: ok
-- elapsed: 2.92 s
+- elapsed: 4.94 s
 - prompt tokens: 296
-- output tokens: 875
+- output tokens: 737
 - findings: 3
 
 ## Prompt sent
@@ -54,19 +54,19 @@ contract Reentrance {
 ```json
 [
   {
-    "bug": "Reentrancy (state update after external call)",
-    "line": 20,
-    "severity": "high"
+    "bug": "Reentrancy",
+    "line": 21,
+    "severity": "High"
   },
   {
-    "bug": "Missing handling of failed call – balance is deducted even if transfer fails",
-    "line": 22,
-    "severity": "medium"
+    "bug": "Unchecked call result / missing revert on failed call",
+    "line": 21,
+    "severity": "Medium"
   },
   {
-    "bug": "Zero‑address donation allowed (balances[0x0] can be increased)",
-    "line": 11,
-    "severity": "low"
+    "bug": "Missing accounting for direct ether transfers (receive fallback)",
+    "line": 29,
+    "severity": "Low"
   }
 ]
 ```

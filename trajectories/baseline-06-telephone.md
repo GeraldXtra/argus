@@ -5,9 +5,9 @@
 - max output tokens: 4096
 - source: api
 - status: ok
-- elapsed: 9.55 s
+- elapsed: 9.57 s
 - prompt tokens: 190
-- output tokens: 351
+- output tokens: 313
 - findings: 1
 
 ## Prompt sent
@@ -39,9 +39,9 @@ contract Telephone {
 ````text
 [
   {
-    "bug": "Authorization via tx.origin (phishing attack)",
+    "bug": "Authorization using tx.origin (phishing vulnerability)",
     "line": 12,
-    "severity": "High"
+    "severity": "high"
   }
 ]
 ````

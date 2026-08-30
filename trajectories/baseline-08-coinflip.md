@@ -5,9 +5,9 @@
 - max output tokens: 4096
 - source: api
 - status: ok
-- elapsed: 10.96 s
+- elapsed: 10.92 s
 - prompt tokens: 317
-- output tokens: 918
+- output tokens: 961
 - findings: 3
 
 ## Prompt sent
@@ -60,14 +60,14 @@ contract CoinFlip {
     "severity": "high"
   },
   {
-    "bug": "Deterministic outcome after 256 blocks (blockhash returns 0)",
-    "line": 21,
-    "severity": "medium"
-  },
-  {
-    "bug": "Denial‑of‑service via revert when two calls occur in the same block",
+    "bug": "Denial‑of‑service via revert when two calls occur in the same block (lastHash check)",
     "line": 16,
     "severity": "low"
+  },
+  {
+    "bug": "Potential misuse of blockhash after 256 blocks (returns 0), leading to deterministic outcome",
+    "line": 14,
+    "severity": "medium"
   }
 ]
 ````

@@ -5,10 +5,10 @@
 - max output tokens: 4096
 - source: api
 - status: ok
-- elapsed: 10.12 s
+- elapsed: 10.63 s
 - prompt tokens: 248
-- output tokens: 698
-- findings: 2
+- output tokens: 823
+- findings: 3
 
 ## Prompt sent
 
@@ -54,14 +54,19 @@ contract Delegation {
 ````text
 [
   {
-    "bug": "Unrestricted delegatecall in fallback allowing arbitrary function execution",
-    "line": 26,
-    "severity": "High"
+    "bug": "Unrestricted delegatecall allowing arbitrary function execution in the context of Delegation",
+    "line": 25,
+    "severity": "high"
   },
   {
-    "bug": "Storage slot collision between Delegation.owner and Delegate.owner enabling ownership takeover via delegatecall",
-    "line": 26,
-    "severity": "High"
+    "bug": "Missing access control on fallback function, enabling anyone to trigger the delegatecall",
+    "line": 25,
+    "severity": "high"
+  },
+  {
+    "bug": "Storage slot collision between Delegation.owner (slot 0) and Delegate.owner (slot 0) enabling ownership takeover via delegatecall",
+    "line": 25,
+    "severity": "medium"
   }
 ]
 ````

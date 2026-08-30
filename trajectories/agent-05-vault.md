@@ -9,14 +9,14 @@ survives reaches the findings below.
 - max output tokens: 4096
 - source: api
 - status: ok
-- elapsed: 28.29 s
-- prompt tokens: 1954
-- output tokens: 869
+- elapsed: 35.81 s
+- prompt tokens: 1942
+- output tokens: 1262
 - candidates from pass 1: 2
 - exact duplicates dropped: 0
 - candidates verified: 2
-- findings kept: 2
-- candidates dropped: 0
+- findings kept: 1
+- candidates dropped: 1
 
 ## Pass 1 — find
 
@@ -53,24 +53,24 @@ contract Vault {
   {
     "bug": "Password stored on-chain (private does not hide data)",
     "line": 6,
-    "severity": "High"
+    "severity": "high"
   },
   {
-    "bug": "Front‑running / transaction replay: password is passed in clear as a function argument and can be observed in the mempool",
+    "bug": "No access control on unlock function (anyone can call it)",
     "line": 13,
-    "severity": "Medium"
+    "severity": "medium"
   }
 ]
 ````
 
 ### Candidates parsed from that reply: 2
 
-1. Password stored on-chain (private does not hide data) — line 6 — severity High
-2. Front‑running / transaction replay: password is passed in clear as a function argument and can be observed in the mempool — line 13 — severity Medium
+1. Password stored on-chain (private does not hide data) — line 6 — severity high
+2. No access control on unlock function (anyone can call it) — line 13 — severity medium
 
 ## Pass 2 — verify, one call per candidate
 
-### Candidate 1 of 2 — Password stored on-chain (private does not hide data) — line 6 — severity High
+### Candidate 1 of 2 — Password stored on-chain (private does not hide data) — line 6 — severity high
 
 #### Verification prompt sent
 
@@ -195,7 +195,7 @@ every other verdict.
 - reason: The private password variable is stored on-chain and can be read, making the password exposed despite the private keyword.
 - outcome: kept
 
-### Candidate 2 of 2 — Front‑running / transaction replay: password is passed in clear as a function argument and can be observed in the mempool — line 13 — severity Medium
+### Candidate 2 of 2 — No access control on unlock function (anyone can call it) — line 13 — severity medium
 
 #### Verification prompt sent
 
@@ -208,7 +208,7 @@ second look. You are not reviewing the contract for anything else.
 
 ## The claim under test
 
-- bug: Front‑running / transaction replay: password is passed in clear as a function argument and can be observed in the mempool
+- bug: No access control on unlock function (anyone can call it)
 - line: 13
 
 ## The lines the claim points at
@@ -304,19 +304,19 @@ every other verdict.
 #### Reply received
 
 ````text
-{ "verdict": "confirmed", "corrected_line": null, "reason": "The unlock function takes the password as a clear bytes32 argument, exposing it in transaction data and allowing observation in the mempool." }
+{ "verdict": "rejected", "corrected_line": null, "reason": "The function is public but correctly gated by a password check, so missing access control is not a flaw." }
 ````
 
 #### Decision
 
-**KEPT — confirmed, unchanged**
+**DROPPED — rejected by the verifier**
 
-- verdict: confirmed
+- verdict: rejected
 - corrected_line: null
-- reason: The unlock function takes the password as a clear bytes32 argument, exposing it in transaction data and allowing observation in the mempool.
-- outcome: kept
+- reason: The function is public but correctly gated by a password check, so missing access control is not a flaw.
+- outcome: dropped
 
-## Final findings: 2
+## Final findings: 1
 
 This is the array written to results/agent.json for this case.
 
@@ -325,12 +325,7 @@ This is the array written to results/agent.json for this case.
   {
     "bug": "Password stored on-chain (private does not hide data)",
     "line": 6,
-    "severity": "High"
-  },
-  {
-    "bug": "Front‑running / transaction replay: password is passed in clear as a function argument and can be observed in the mempool",
-    "line": 13,
-    "severity": "Medium"
+    "severity": "high"
   }
 ]
 ````

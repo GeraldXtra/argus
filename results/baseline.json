@@ -3,10 +3,10 @@
   "model": "openai/gpt-oss-120b",
   "temperature": 0,
   "maxTokens": 4096,
-  "runTimestamp": "2026-08-29T18:46:38.500Z",
-  "totalRuntimeSeconds": 128.26,
+  "runTimestamp": "2026-08-30T07:25:13.192Z",
+  "totalRuntimeSeconds": 122.81,
   "totalPromptTokens": 2716,
-  "totalOutputTokens": 7137,
+  "totalOutputTokens": 7565,
   "statusCounts": {
     "ok": 10,
     "parse_failed": 0,
@@ -19,25 +19,25 @@
       "source": "api",
       "findings": [
         {
-          "bug": "Reentrancy (state update after external call)",
-          "line": 20,
-          "severity": "high"
+          "bug": "Reentrancy",
+          "line": 21,
+          "severity": "High"
         },
         {
-          "bug": "Missing handling of failed call – balance is deducted even if transfer fails",
-          "line": 22,
-          "severity": "medium"
+          "bug": "Unchecked call result / missing revert on failed call",
+          "line": 21,
+          "severity": "Medium"
         },
         {
-          "bug": "Zero‑address donation allowed (balances[0x0] can be increased)",
-          "line": 11,
-          "severity": "low"
+          "bug": "Missing accounting for direct ether transfers (receive fallback)",
+          "line": 29,
+          "severity": "Low"
         }
       ],
-      "rawReply": "```json\n[\n  {\n    \"bug\": \"Reentrancy (state update after external call)\",\n    \"line\": 20,\n    \"severity\": \"high\"\n  },\n  {\n    \"bug\": \"Missing handling of failed call – balance is deducted even if transfer fails\",\n    \"line\": 22,\n    \"severity\": \"medium\"\n  },\n  {\n    \"bug\": \"Zero‑address donation allowed (balances[0x0] can be increased)\",\n    \"line\": 11,\n    \"severity\": \"low\"\n  }\n]\n```",
-      "elapsedSeconds": 2.92,
+      "rawReply": "```json\n[\n  {\n    \"bug\": \"Reentrancy\",\n    \"line\": 21,\n    \"severity\": \"High\"\n  },\n  {\n    \"bug\": \"Unchecked call result / missing revert on failed call\",\n    \"line\": 21,\n    \"severity\": \"Medium\"\n  },\n  {\n    \"bug\": \"Missing accounting for direct ether transfers (receive fallback)\",\n    \"line\": 29,\n    \"severity\": \"Low\"\n  }\n]\n```",
+      "elapsedSeconds": 4.94,
       "promptTokens": 296,
-      "outputTokens": 875,
+      "outputTokens": 737,
       "error": null
     },
     {
@@ -48,28 +48,28 @@
         {
           "bug": "Missing access control on setWithdrawPartner",
           "line": 10,
-          "severity": "High"
+          "severity": "high"
         },
         {
-          "bug": "Reentrancy vulnerability (external call before state update)",
+          "bug": "Reentrancy vulnerability in withdraw (external call before state update)",
           "line": 19,
-          "severity": "High"
+          "severity": "high"
         },
         {
           "bug": "Unchecked low‑level call return value",
           "line": 19,
-          "severity": "Medium"
+          "severity": "medium"
         },
         {
-          "bug": "Use of `transfer` (2300 gas stipend) can cause denial‑of‑service if `owner` is a contract",
+          "bug": "Use of `transfer` for owner payout can cause denial‑of‑service if owner is a contract",
           "line": 20,
-          "severity": "Medium"
+          "severity": "medium"
         }
       ],
-      "rawReply": "[\n  {\n    \"bug\": \"Missing access control on setWithdrawPartner\",\n    \"line\": 10,\n    \"severity\": \"High\"\n  },\n  {\n    \"bug\": \"Reentrancy vulnerability (external call before state update)\",\n    \"line\": 19,\n    \"severity\": \"High\"\n  },\n  {\n    \"bug\": \"Unchecked low‑level call return value\",\n    \"line\": 19,\n    \"severity\": \"Medium\"\n  },\n  {\n    \"bug\": \"Use of `transfer` (2300 gas stipend) can cause denial‑of‑service if `owner` is a contract\",\n    \"line\": 20,\n    \"severity\": \"Medium\"\n  }\n]",
-      "elapsedSeconds": 19.49,
+      "rawReply": "[\n  {\n    \"bug\": \"Missing access control on setWithdrawPartner\",\n    \"line\": 10,\n    \"severity\": \"high\"\n  },\n  {\n    \"bug\": \"Reentrancy vulnerability in withdraw (external call before state update)\",\n    \"line\": 19,\n    \"severity\": \"high\"\n  },\n  {\n    \"bug\": \"Unchecked low‑level call return value\",\n    \"line\": 19,\n    \"severity\": \"medium\"\n  },\n  {\n    \"bug\": \"Use of `transfer` for owner payout can cause denial‑of‑service if owner is a contract\",\n    \"line\": 20,\n    \"severity\": \"medium\"\n  }\n]",
+      "elapsedSeconds": 20.42,
       "promptTokens": 372,
-      "outputTokens": 1121,
+      "outputTokens": 1189,
       "error": null
     },
     {
@@ -78,20 +78,25 @@
       "source": "api",
       "findings": [
         {
-          "bug": "Denial of Service via .transfer to previous king (king may be a contract that reverts or consumes >2300 gas)",
+          "bug": "Denial of Service via transfer to non‑payable or malicious contract",
           "line": 17,
           "severity": "high"
         },
         {
-          "bug": "Owner can reset prize to zero, allowing anyone to become king for free",
+          "bug": "State change after external call (potential reentrancy pattern)",
+          "line": 17,
+          "severity": "medium"
+        },
+        {
+          "bug": "Owner can bypass payment requirement",
           "line": 16,
           "severity": "low"
         }
       ],
-      "rawReply": "[\n  {\n    \"bug\": \"Denial of Service via .transfer to previous king (king may be a contract that reverts or consumes >2300 gas)\",\n    \"line\": 17,\n    \"severity\": \"high\"\n  },\n  {\n    \"bug\": \"Owner can reset prize to zero, allowing anyone to become king for free\",\n    \"line\": 16,\n    \"severity\": \"low\"\n  }\n]",
-      "elapsedSeconds": 35.27,
+      "rawReply": "```json\n[\n  {\n    \"bug\": \"Denial of Service via transfer to non‑payable or malicious contract\",\n    \"line\": 17,\n    \"severity\": \"high\"\n  },\n  {\n    \"bug\": \"State change after external call (potential reentrancy pattern)\",\n    \"line\": 17,\n    \"severity\": \"medium\"\n  },\n  {\n    \"bug\": \"Owner can bypass payment requirement\",\n    \"line\": 16,\n    \"severity\": \"low\"\n  }\n]\n```",
+      "elapsedSeconds": 10.74,
       "promptTokens": 242,
-      "outputTokens": 851,
+      "outputTokens": 839,
       "error": null
     },
     {
@@ -100,9 +105,9 @@
       "source": "api",
       "findings": [],
       "rawReply": "[]",
-      "elapsedSeconds": 8.95,
+      "elapsedSeconds": 9.14,
       "promptTokens": 182,
-      "outputTokens": 66,
+      "outputTokens": 68,
       "error": null
     },
     {
@@ -111,20 +116,20 @@
       "source": "api",
       "findings": [
         {
-          "bug": "Password stored in contract storage (private does not hide data)",
-          "line": 10,
-          "severity": "high"
+          "bug": "Password stored on-chain (private does not hide data)",
+          "line": 6,
+          "severity": "High"
         },
         {
-          "bug": "No access control on unlock function – anyone can call it if they discover the password",
+          "bug": "Front‑running / replay attack: password is passed in clear in a public transaction",
           "line": 13,
-          "severity": "medium"
+          "severity": "Medium"
         }
       ],
-      "rawReply": "[\n  {\n    \"bug\": \"Password stored in contract storage (private does not hide data)\",\n    \"line\": 10,\n    \"severity\": \"high\"\n  },\n  {\n    \"bug\": \"No access control on unlock function – anyone can call it if they discover the password\",\n    \"line\": 13,\n    \"severity\": \"medium\"\n  }\n]",
-      "elapsedSeconds": 9.59,
+      "rawReply": "[\n  {\n    \"bug\": \"Password stored on-chain (private does not hide data)\",\n    \"line\": 6,\n    \"severity\": \"High\"\n  },\n  {\n    \"bug\": \"Front‑running / replay attack: password is passed in clear in a public transaction\",\n    \"line\": 13,\n    \"severity\": \"Medium\"\n  }\n]",
+      "elapsedSeconds": 23.47,
       "promptTokens": 203,
-      "outputTokens": 429,
+      "outputTokens": 409,
       "error": null
     },
     {
@@ -133,15 +138,15 @@
       "source": "api",
       "findings": [
         {
-          "bug": "Authorization via tx.origin (phishing attack)",
+          "bug": "Authorization using tx.origin (phishing vulnerability)",
           "line": 12,
-          "severity": "High"
+          "severity": "high"
         }
       ],
-      "rawReply": "[\n  {\n    \"bug\": \"Authorization via tx.origin (phishing attack)\",\n    \"line\": 12,\n    \"severity\": \"High\"\n  }\n]",
-      "elapsedSeconds": 9.55,
+      "rawReply": "[\n  {\n    \"bug\": \"Authorization using tx.origin (phishing vulnerability)\",\n    \"line\": 12,\n    \"severity\": \"high\"\n  }\n]",
+      "elapsedSeconds": 9.57,
       "promptTokens": 190,
-      "outputTokens": 351,
+      "outputTokens": 313,
       "error": null
     },
     {
@@ -150,20 +155,25 @@
       "source": "api",
       "findings": [
         {
-          "bug": "Unrestricted delegatecall in fallback allowing arbitrary function execution",
-          "line": 26,
-          "severity": "High"
+          "bug": "Unrestricted delegatecall allowing arbitrary function execution in the context of Delegation",
+          "line": 25,
+          "severity": "high"
         },
         {
-          "bug": "Storage slot collision between Delegation.owner and Delegate.owner enabling ownership takeover via delegatecall",
-          "line": 26,
-          "severity": "High"
+          "bug": "Missing access control on fallback function, enabling anyone to trigger the delegatecall",
+          "line": 25,
+          "severity": "high"
+        },
+        {
+          "bug": "Storage slot collision between Delegation.owner (slot 0) and Delegate.owner (slot 0) enabling ownership takeover via delegatecall",
+          "line": 25,
+          "severity": "medium"
         }
       ],
-      "rawReply": "[\n  {\n    \"bug\": \"Unrestricted delegatecall in fallback allowing arbitrary function execution\",\n    \"line\": 26,\n    \"severity\": \"High\"\n  },\n  {\n    \"bug\": \"Storage slot collision between Delegation.owner and Delegate.owner enabling ownership takeover via delegatecall\",\n    \"line\": 26,\n    \"severity\": \"High\"\n  }\n]",
-      "elapsedSeconds": 10.12,
+      "rawReply": "[\n  {\n    \"bug\": \"Unrestricted delegatecall allowing arbitrary function execution in the context of Delegation\",\n    \"line\": 25,\n    \"severity\": \"high\"\n  },\n  {\n    \"bug\": \"Missing access control on fallback function, enabling anyone to trigger the delegatecall\",\n    \"line\": 25,\n    \"severity\": \"high\"\n  },\n  {\n    \"bug\": \"Storage slot collision between Delegation.owner (slot 0) and Delegate.owner (slot 0) enabling ownership takeover via delegatecall\",\n    \"line\": 25,\n    \"severity\": \"medium\"\n  }\n]",
+      "elapsedSeconds": 10.63,
       "promptTokens": 248,
-      "outputTokens": 698,
+      "outputTokens": 823,
       "error": null
     },
     {
@@ -177,20 +187,20 @@
           "severity": "high"
         },
         {
-          "bug": "Deterministic outcome after 256 blocks (blockhash returns 0)",
-          "line": 21,
-          "severity": "medium"
-        },
-        {
-          "bug": "Denial‑of‑service via revert when two calls occur in the same block",
+          "bug": "Denial‑of‑service via revert when two calls occur in the same block (lastHash check)",
           "line": 16,
           "severity": "low"
+        },
+        {
+          "bug": "Potential misuse of blockhash after 256 blocks (returns 0), leading to deterministic outcome",
+          "line": 14,
+          "severity": "medium"
         }
       ],
-      "rawReply": "[\n  {\n    \"bug\": \"Predictable randomness using blockhash\",\n    \"line\": 14,\n    \"severity\": \"high\"\n  },\n  {\n    \"bug\": \"Deterministic outcome after 256 blocks (blockhash returns 0)\",\n    \"line\": 21,\n    \"severity\": \"medium\"\n  },\n  {\n    \"bug\": \"Denial‑of‑service via revert when two calls occur in the same block\",\n    \"line\": 16,\n    \"severity\": \"low\"\n  }\n]",
-      "elapsedSeconds": 10.96,
+      "rawReply": "[\n  {\n    \"bug\": \"Predictable randomness using blockhash\",\n    \"line\": 14,\n    \"severity\": \"high\"\n  },\n  {\n    \"bug\": \"Denial‑of‑service via revert when two calls occur in the same block (lastHash check)\",\n    \"line\": 16,\n    \"severity\": \"low\"\n  },\n  {\n    \"bug\": \"Potential misuse of blockhash after 256 blocks (returns 0), leading to deterministic outcome\",\n    \"line\": 14,\n    \"severity\": \"medium\"\n  }\n]",
+      "elapsedSeconds": 10.92,
       "promptTokens": 317,
-      "outputTokens": 918,
+      "outputTokens": 961,
       "error": null
     },
     {
@@ -199,25 +209,25 @@
       "source": "api",
       "findings": [
         {
-          "bug": "Incorrect constructor name (uninitialized owner)",
+          "bug": "Incorrect constructor name allowing anyone to become owner",
           "line": 13,
-          "severity": "High"
+          "severity": "high"
         },
         {
-          "bug": "Missing allocation reset after transfer (allows repeated withdrawals)",
+          "bug": "Allocation not cleared after transfer, enabling repeated withdrawals (double‑spend)",
           "line": 29,
-          "severity": "High"
+          "severity": "high"
         },
         {
-          "bug": "Use of `transfer` can cause denial‑of‑service if recipient contract’s fallback exceeds 2300 gas",
+          "bug": "Use of `transfer` can cause denial‑of‑service if the recipient’s fallback reverts or exceeds gas stipend",
           "line": 29,
-          "severity": "Medium"
+          "severity": "low"
         }
       ],
-      "rawReply": "[\n  {\n    \"bug\": \"Incorrect constructor name (uninitialized owner)\",\n    \"line\": 13,\n    \"severity\": \"High\"\n  },\n  {\n    \"bug\": \"Missing allocation reset after transfer (allows repeated withdrawals)\",\n    \"line\": 29,\n    \"severity\": \"High\"\n  },\n  {\n    \"bug\": \"Use of `transfer` can cause denial‑of‑service if recipient contract’s fallback exceeds 2300 gas\",\n    \"line\": 29,\n    \"severity\": \"Medium\"\n  }\n]",
-      "elapsedSeconds": 10.55,
+      "rawReply": "[\n  {\n    \"bug\": \"Incorrect constructor name allowing anyone to become owner\",\n    \"line\": 13,\n    \"severity\": \"high\"\n  },\n  {\n    \"bug\": \"Allocation not cleared after transfer, enabling repeated withdrawals (double‑spend)\",\n    \"line\": 29,\n    \"severity\": \"high\"\n  },\n  {\n    \"bug\": \"Use of `transfer` can cause denial‑of‑service if the recipient’s fallback reverts or exceeds gas stipend\",\n    \"line\": 29,\n    \"severity\": \"low\"\n  }\n]",
+      "elapsedSeconds": 11.25,
       "promptTokens": 334,
-      "outputTokens": 850,
+      "outputTokens": 956,
       "error": null
     },
     {
@@ -226,20 +236,20 @@
       "source": "api",
       "findings": [
         {
-          "bug": "Ownership takeover via contribution comparison",
-          "line": 22,
-          "severity": "high"
+          "bug": "Ownership hijack via receive fallback – any address with a non‑zero contribution can become the contract owner by sending a plain transaction with ether",
+          "line": 36,
+          "severity": "critical"
         },
         {
-          "bug": "Ownership takeover via receive fallback",
-          "line": 36,
-          "severity": "high"
+          "bug": "Unrestricted ownership change in `contribute()` – if a contributor’s total exceeds the current owner’s contribution, ownership is transferred without any additional checks",
+          "line": 22,
+          "severity": "medium"
         }
       ],
-      "rawReply": "[\n  {\n    \"bug\": \"Ownership takeover via contribution comparison\",\n    \"line\": 22,\n    \"severity\": \"high\"\n  },\n  {\n    \"bug\": \"Ownership takeover via receive fallback\",\n    \"line\": 36,\n    \"severity\": \"high\"\n  }\n]",
-      "elapsedSeconds": 10.8,
+      "rawReply": "[\n  {\n    \"bug\": \"Ownership hijack via receive fallback – any address with a non‑zero contribution can become the contract owner by sending a plain transaction with ether\",\n    \"line\": 36,\n    \"severity\": \"critical\"\n  },\n  {\n    \"bug\": \"Unrestricted ownership change in `contribute()` – if a contributor’s total exceeds the current owner’s contribution, ownership is transferred without any additional checks\",\n    \"line\": 22,\n    \"severity\": \"medium\"\n  }\n]",
+      "elapsedSeconds": 11.68,
       "promptTokens": 332,
-      "outputTokens": 978,
+      "outputTokens": 1270,
       "error": null
     }
   ]

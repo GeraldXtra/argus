@@ -9,9 +9,9 @@ survives reaches the findings below.
 - max output tokens: 4096
 - source: api
 - status: ok
-- elapsed: 18.67 s
+- elapsed: 25.52 s
 - prompt tokens: 1027
-- output tokens: 598
+- output tokens: 674
 - candidates from pass 1: 1
 - exact duplicates dropped: 0
 - candidates verified: 1
@@ -168,7 +168,11 @@ every other verdict.
 #### Reply received
 
 ````text
-{"verdict":"confirmed","corrected_line":null,"reason":"The function relies on tx.origin for authorization, enabling a phishing attack where a malicious contract can change the owner."}
+{
+  "verdict": "confirmed",
+  "corrected_line": null,
+  "reason": "The function relies on tx.origin for authorization, enabling a phishing attack via a malicious contract."
+}
 ````
 
 #### Decision
@@ -177,7 +181,7 @@ every other verdict.
 
 - verdict: confirmed
 - corrected_line: null
-- reason: The function relies on tx.origin for authorization, enabling a phishing attack where a malicious contract can change the owner.
+- reason: The function relies on tx.origin for authorization, enabling a phishing attack via a malicious contract.
 - outcome: kept
 
 ## Final findings: 1

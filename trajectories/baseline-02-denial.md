@@ -5,9 +5,9 @@
 - max output tokens: 4096
 - source: api
 - status: ok
-- elapsed: 19.49 s
+- elapsed: 20.42 s
 - prompt tokens: 372
-- output tokens: 1121
+- output tokens: 1189
 - findings: 4
 
 ## Prompt sent
@@ -58,22 +58,22 @@ contract Denial {
   {
     "bug": "Missing access control on setWithdrawPartner",
     "line": 10,
-    "severity": "High"
+    "severity": "high"
   },
   {
-    "bug": "Reentrancy vulnerability (external call before state update)",
+    "bug": "Reentrancy vulnerability in withdraw (external call before state update)",
     "line": 19,
-    "severity": "High"
+    "severity": "high"
   },
   {
     "bug": "Unchecked low‑level call return value",
     "line": 19,
-    "severity": "Medium"
+    "severity": "medium"
   },
   {
-    "bug": "Use of `transfer` (2300 gas stipend) can cause denial‑of‑service if `owner` is a contract",
+    "bug": "Use of `transfer` for owner payout can cause denial‑of‑service if owner is a contract",
     "line": 20,
-    "severity": "Medium"
+    "severity": "medium"
   }
 ]
 ````
