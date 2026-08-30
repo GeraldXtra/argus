@@ -5,10 +5,10 @@
 - max output tokens: 4096
 - source: api
 - status: ok
-- elapsed: 10.92 s
+- elapsed: 10.38 s
 - prompt tokens: 317
-- output tokens: 961
-- findings: 3
+- output tokens: 780
+- findings: 2
 
 ## Prompt sent
 
@@ -55,17 +55,12 @@ contract CoinFlip {
 ````text
 [
   {
-    "bug": "Predictable randomness using blockhash",
+    "bug": "Predictable randomness using blockhash (miner can manipulate outcome)",
     "line": 14,
     "severity": "high"
   },
   {
-    "bug": "Denial‑of‑service via revert when two calls occur in the same block (lastHash check)",
-    "line": 16,
-    "severity": "low"
-  },
-  {
-    "bug": "Potential misuse of blockhash after 256 blocks (returns 0), leading to deterministic outcome",
+    "bug": "blockhash returns 0 for blocks older than 256, making the game deterministic after that period",
     "line": 14,
     "severity": "medium"
   }

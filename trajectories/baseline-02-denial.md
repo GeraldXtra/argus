@@ -5,9 +5,9 @@
 - max output tokens: 4096
 - source: api
 - status: ok
-- elapsed: 20.42 s
+- elapsed: 12.49 s
 - prompt tokens: 372
-- output tokens: 1189
+- output tokens: 1705
 - findings: 4
 
 ## Prompt sent
@@ -61,7 +61,7 @@ contract Denial {
     "severity": "high"
   },
   {
-    "bug": "Reentrancy vulnerability in withdraw (external call before state update)",
+    "bug": "Reentrancy vulnerability (external call before state update)",
     "line": 19,
     "severity": "high"
   },
@@ -71,9 +71,9 @@ contract Denial {
     "severity": "medium"
   },
   {
-    "bug": "Use of `transfer` for owner payout can cause denial‑of‑service if owner is a contract",
-    "line": 20,
-    "severity": "medium"
+    "bug": "Potential denial‑of‑service via partner fallback consuming all gas",
+    "line": 19,
+    "severity": "high"
   }
 ]
 ````

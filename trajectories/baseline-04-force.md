@@ -5,7 +5,7 @@
 - max output tokens: 4096
 - source: api
 - status: ok
-- elapsed: 9.14 s
+- elapsed: 9.02 s
 - prompt tokens: 182
 - output tokens: 68
 - findings: 0

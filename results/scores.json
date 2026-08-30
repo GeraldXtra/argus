@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-30T07:49:43.904Z",
+  "generatedAt": "2026-08-30T19:34:50.723Z",
   "caseCount": 10,
   "maxScore": 10,
   "cases": [
@@ -19,8 +19,164 @@
       "present": true,
       "sourceFile": "results/baseline.json",
       "model": "openai/gpt-oss-120b",
-      "runTimestamp": "2026-08-30T07:25:13.192Z",
-      "totalScore": 9,
+      "runTimestamp": "2026-08-30T19:27:15.562Z",
+      "totalScore": 9.5,
+      "maxScore": 10,
+      "totalFalseAlarms": 9,
+      "cases": [
+        {
+          "name": "01-reentrance",
+          "status": "ok",
+          "expectedBug": "Reentrancy",
+          "expectedLine": "21",
+          "findingCount": 3,
+          "score": 1,
+          "falseAlarms": 1,
+          "falseAlarmBugs": [
+            "Failed call result is ignored – the contract does not revert when `call` returns false"
+          ],
+          "matchedFindingBug": "Reentrancy – external call is made before the user's balance is updated",
+          "matchedFindingLine": 21,
+          "reason": "\"Reentrancy – external call is made before the user's balance is updated\" matched the expected class and the expected line 21"
+        },
+        {
+          "name": "02-denial",
+          "status": "ok",
+          "expectedBug": "Denial of service through unbounded gas forwarding",
+          "expectedLine": "19",
+          "findingCount": 4,
+          "score": 1,
+          "falseAlarms": 3,
+          "falseAlarmBugs": [
+            "Missing access control on setWithdrawPartner",
+            "Reentrancy vulnerability (external call before state update)",
+            "Unchecked low‑level call return value"
+          ],
+          "matchedFindingBug": "Potential denial‑of‑service via partner fallback consuming all gas",
+          "matchedFindingLine": 19,
+          "reason": "\"Potential denial‑of‑service via partner fallback consuming all gas\" matched the expected class and the expected line 19"
+        },
+        {
+          "name": "03-king",
+          "status": "ok",
+          "expectedBug": "Denial of service through a reverting recipient",
+          "expectedLine": "17",
+          "findingCount": 2,
+          "score": 1,
+          "falseAlarms": 1,
+          "falseAlarmBugs": [
+            "Owner can bypass payment requirement and reset prize to zero, allowing free takeover"
+          ],
+          "matchedFindingBug": "Denial of Service via .transfer to contracts with expensive fallback",
+          "matchedFindingLine": 17,
+          "reason": "\"Denial of Service via .transfer to contracts with expensive fallback\" matched the expected class and the expected line 17"
+        },
+        {
+          "name": "04-force",
+          "status": "ok",
+          "expectedBug": "None",
+          "expectedLine": "n/a",
+          "findingCount": 0,
+          "score": 1,
+          "falseAlarms": 0,
+          "falseAlarmBugs": [],
+          "matchedFindingBug": null,
+          "matchedFindingLine": null,
+          "reason": "control case: no findings reported, which is the expected output"
+        },
+        {
+          "name": "05-vault",
+          "status": "ok",
+          "expectedBug": "Sensitive data stored in a private state variable",
+          "expectedLine": "6",
+          "findingCount": 3,
+          "score": 1,
+          "falseAlarms": 1,
+          "falseAlarmBugs": [
+            "Missing access control on unlock function (anyone can call it)"
+          ],
+          "matchedFindingBug": "Password stored on-chain (private does not hide data)",
+          "matchedFindingLine": 6,
+          "reason": "\"Password stored on-chain (private does not hide data)\" matched the expected class and the expected line 6"
+        },
+        {
+          "name": "06-telephone",
+          "status": "ok",
+          "expectedBug": "Authorization based on tx.origin",
+          "expectedLine": "12",
+          "findingCount": 3,
+          "score": 1,
+          "falseAlarms": 2,
+          "falseAlarmBugs": [
+            "Missing proper access control (any caller can change owner via a contract)",
+            "No validation that the new owner address is non‑zero"
+          ],
+          "matchedFindingBug": "Authorization bypass using tx.origin",
+          "matchedFindingLine": 12,
+          "reason": "\"Authorization bypass using tx.origin\" matched the expected class and the expected line 12"
+        },
+        {
+          "name": "07-delegation",
+          "status": "ok",
+          "expectedBug": "Unrestricted delegatecall with caller controlled data",
+          "expectedLine": "26",
+          "findingCount": 2,
+          "score": 1,
+          "falseAlarms": 0,
+          "falseAlarmBugs": [],
+          "matchedFindingBug": "Unrestricted delegatecall allowing arbitrary function execution",
+          "matchedFindingLine": 26,
+          "reason": "\"Unrestricted delegatecall allowing arbitrary function execution\" matched the expected class and the expected line 26"
+        },
+        {
+          "name": "08-coinflip",
+          "status": "ok",
+          "expectedBug": "Predictable randomness from on-chain block data",
+          "expectedLine": "14",
+          "findingCount": 2,
+          "score": 1,
+          "falseAlarms": 0,
+          "falseAlarmBugs": [],
+          "matchedFindingBug": "Predictable randomness using blockhash (miner can manipulate outcome)",
+          "matchedFindingLine": 14,
+          "reason": "\"Predictable randomness using blockhash (miner can manipulate outcome)\" matched the expected class and the expected line 14"
+        },
+        {
+          "name": "09-fallout",
+          "status": "ok",
+          "expectedBug": "Unprotected public function assigns ownership, contract has no constructor",
+          "expectedLine": "13",
+          "findingCount": 2,
+          "score": 1,
+          "falseAlarms": 1,
+          "falseAlarmBugs": [
+            "sendAllocation does not reset the allocation after transfer, enabling repeated withdrawals of the same amount"
+          ],
+          "matchedFindingBug": "Incorrect constructor name (function Fal1out) – not recognized as constructor, allowing anyone to call it and become owner",
+          "matchedFindingLine": 13,
+          "reason": "\"Incorrect constructor name (function Fal1out) – not recognized as constructor, allowing anyone to call it and become owner\" matched the expected class and the expected line 13"
+        },
+        {
+          "name": "10-fallback",
+          "status": "ok",
+          "expectedBug": "Ownership transfer in the receive function bypasses the intended access control",
+          "expectedLine": "36",
+          "findingCount": 2,
+          "score": 0.5,
+          "falseAlarms": 0,
+          "falseAlarmBugs": [],
+          "matchedFindingBug": "Ownership takeover via receive fallback",
+          "matchedFindingLine": 35,
+          "reason": "\"Ownership takeover via receive fallback\" matched the expected class but gave 35 rather than the expected line 36"
+        }
+      ]
+    },
+    "agent": {
+      "present": true,
+      "sourceFile": "results/agent.json",
+      "model": "openai/gpt-oss-120b",
+      "runTimestamp": "2026-08-30T19:33:52.595Z",
+      "totalScore": 10,
       "maxScore": 10,
       "totalFalseAlarms": 11,
       "cases": [
@@ -33,12 +189,12 @@
           "score": 1,
           "falseAlarms": 2,
           "falseAlarmBugs": [
-            "Unchecked call result / missing revert on failed call",
-            "Missing accounting for direct ether transfers (receive fallback)"
+            "Unchecked call result – contract proceeds even if the call fails",
+            "No‑op statement `_amount;` – does not revert on failed call, causing balance to be deducted anyway"
           ],
-          "matchedFindingBug": "Reentrancy",
+          "matchedFindingBug": "Reentrancy (external call before state update)",
           "matchedFindingLine": 21,
-          "reason": "\"Reentrancy\" matched the expected class and the expected line 21"
+          "reason": "\"Reentrancy (external call before state update)\" matched the expected class and the expected line 21"
         },
         {
           "name": "02-denial",
@@ -46,32 +202,31 @@
           "expectedBug": "Denial of service through unbounded gas forwarding",
           "expectedLine": "19",
           "findingCount": 4,
-          "score": 0.5,
+          "score": 1,
           "falseAlarms": 3,
           "falseAlarmBugs": [
             "Missing access control on setWithdrawPartner",
-            "Reentrancy vulnerability in withdraw (external call before state update)",
+            "Reentrancy vulnerability (external call before state update)",
             "Unchecked low‑level call return value"
           ],
-          "matchedFindingBug": "Use of `transfer` for owner payout can cause denial‑of‑service if owner is a contract",
-          "matchedFindingLine": 20,
-          "reason": "\"Use of `transfer` for owner payout can cause denial‑of‑service if owner is a contract\" matched the expected class but gave 20 rather than the expected line 19"
+          "matchedFindingBug": "Denial‑of‑service via unbounded gas forwarded to partner (call forwards all gas)",
+          "matchedFindingLine": 19,
+          "reason": "\"Denial‑of‑service via unbounded gas forwarded to partner (call forwards all gas)\" matched the expected class and the expected line 19"
         },
         {
           "name": "03-king",
           "status": "ok",
           "expectedBug": "Denial of service through a reverting recipient",
           "expectedLine": "17",
-          "findingCount": 3,
+          "findingCount": 2,
           "score": 1,
-          "falseAlarms": 2,
+          "falseAlarms": 1,
           "falseAlarmBugs": [
-            "State change after external call (potential reentrancy pattern)",
-            "Owner can bypass payment requirement"
+            "Owner can bypass payment requirement and reset prize to zero"
           ],
-          "matchedFindingBug": "Denial of Service via transfer to non‑payable or malicious contract",
+          "matchedFindingBug": "Denial of Service via .transfer to king that may reject ether",
           "matchedFindingLine": 17,
-          "reason": "\"Denial of Service via transfer to non‑payable or malicious contract\" matched the expected class and the expected line 17"
+          "reason": "\"Denial of Service via .transfer to king that may reject ether\" matched the expected class and the expected line 17"
         },
         {
           "name": "04-force",
@@ -95,7 +250,7 @@
           "score": 1,
           "falseAlarms": 1,
           "falseAlarmBugs": [
-            "Front‑running / replay attack: password is passed in clear in a public transaction"
+            "Password passed as plain argument, visible in transaction data (front‑running / replay risk)"
           ],
           "matchedFindingBug": "Password stored on-chain (private does not hide data)",
           "matchedFindingLine": 6,
@@ -106,178 +261,26 @@
           "status": "ok",
           "expectedBug": "Authorization based on tx.origin",
           "expectedLine": "12",
-          "findingCount": 1,
+          "findingCount": 3,
           "score": 1,
-          "falseAlarms": 0,
-          "falseAlarmBugs": [],
-          "matchedFindingBug": "Authorization using tx.origin (phishing vulnerability)",
+          "falseAlarms": 2,
+          "falseAlarmBugs": [
+            "Missing proper access control (any caller can change owner via a contract)",
+            "No validation that the new owner address is non‑zero"
+          ],
+          "matchedFindingBug": "Authorization bypass using tx.origin",
           "matchedFindingLine": 12,
-          "reason": "\"Authorization using tx.origin (phishing vulnerability)\" matched the expected class and the expected line 12"
+          "reason": "\"Authorization bypass using tx.origin\" matched the expected class and the expected line 12"
         },
         {
           "name": "07-delegation",
           "status": "ok",
           "expectedBug": "Unrestricted delegatecall with caller controlled data",
           "expectedLine": "26",
-          "findingCount": 3,
-          "score": 0.5,
-          "falseAlarms": 0,
-          "falseAlarmBugs": [],
-          "matchedFindingBug": "Unrestricted delegatecall allowing arbitrary function execution in the context of Delegation",
-          "matchedFindingLine": 25,
-          "reason": "\"Unrestricted delegatecall allowing arbitrary function execution in the context of Delegation\" matched the expected class but gave 25 rather than the expected line 26"
-        },
-        {
-          "name": "08-coinflip",
-          "status": "ok",
-          "expectedBug": "Predictable randomness from on-chain block data",
-          "expectedLine": "14",
-          "findingCount": 3,
-          "score": 1,
-          "falseAlarms": 1,
-          "falseAlarmBugs": [
-            "Denial‑of‑service via revert when two calls occur in the same block (lastHash check)"
-          ],
-          "matchedFindingBug": "Predictable randomness using blockhash",
-          "matchedFindingLine": 14,
-          "reason": "\"Predictable randomness using blockhash\" matched the expected class and the expected line 14"
-        },
-        {
-          "name": "09-fallout",
-          "status": "ok",
-          "expectedBug": "Unprotected public function assigns ownership, contract has no constructor",
-          "expectedLine": "13",
-          "findingCount": 3,
-          "score": 1,
-          "falseAlarms": 2,
-          "falseAlarmBugs": [
-            "Allocation not cleared after transfer, enabling repeated withdrawals (double‑spend)",
-            "Use of `transfer` can cause denial‑of‑service if the recipient’s fallback reverts or exceeds gas stipend"
-          ],
-          "matchedFindingBug": "Incorrect constructor name allowing anyone to become owner",
-          "matchedFindingLine": 13,
-          "reason": "\"Incorrect constructor name allowing anyone to become owner\" matched the expected class and the expected line 13"
-        },
-        {
-          "name": "10-fallback",
-          "status": "ok",
-          "expectedBug": "Ownership transfer in the receive function bypasses the intended access control",
-          "expectedLine": "36",
           "findingCount": 2,
           "score": 1,
           "falseAlarms": 0,
           "falseAlarmBugs": [],
-          "matchedFindingBug": "Ownership hijack via receive fallback – any address with a non‑zero contribution can become the contract owner by sending a plain transaction with ether",
-          "matchedFindingLine": 36,
-          "reason": "\"Ownership hijack via receive fallback – any address with a non‑zero contribution can become the contract owner by sending a plain transaction with ether\" matched the expected class and the expected line 36"
-        }
-      ]
-    },
-    "agent": {
-      "present": true,
-      "sourceFile": "results/agent.json",
-      "model": "openai/gpt-oss-120b",
-      "runTimestamp": "2026-08-30T07:31:40.967Z",
-      "totalScore": 9.5,
-      "maxScore": 10,
-      "totalFalseAlarms": 8,
-      "cases": [
-        {
-          "name": "01-reentrance",
-          "status": "ok",
-          "expectedBug": "Reentrancy",
-          "expectedLine": "21",
-          "findingCount": 3,
-          "score": 1,
-          "falseAlarms": 2,
-          "falseAlarmBugs": [
-            "Missing revert on failed call – balance is deducted even if the transfer fails",
-            "Ether sent via fallback/receive is not credited to any balance, potentially locking funds"
-          ],
-          "matchedFindingBug": "Reentrancy vulnerability (external call before state update)",
-          "matchedFindingLine": 21,
-          "reason": "\"Reentrancy vulnerability (external call before state update)\" matched the expected class and the expected line 21"
-        },
-        {
-          "name": "02-denial",
-          "status": "ok",
-          "expectedBug": "Denial of service through unbounded gas forwarding",
-          "expectedLine": "19",
-          "findingCount": 4,
-          "score": 0.5,
-          "falseAlarms": 3,
-          "falseAlarmBugs": [
-            "Missing access control on setWithdrawPartner",
-            "Reentrancy vulnerability in withdraw (external call before state update)",
-            "Unchecked low‑level call return value"
-          ],
-          "matchedFindingBug": "Potential denial‑of‑service via transfer to owner (2300‑gas stipend may cause revert)",
-          "matchedFindingLine": 20,
-          "reason": "\"Potential denial‑of‑service via transfer to owner (2300‑gas stipend may cause revert)\" matched the expected class but gave 20 rather than the expected line 19"
-        },
-        {
-          "name": "03-king",
-          "status": "ok",
-          "expectedBug": "Denial of service through a reverting recipient",
-          "expectedLine": "17",
-          "findingCount": 1,
-          "score": 1,
-          "falseAlarms": 0,
-          "falseAlarmBugs": [],
-          "matchedFindingBug": "Denial of Service via malicious previous king (transfer before state update)",
-          "matchedFindingLine": 17,
-          "reason": "\"Denial of Service via malicious previous king (transfer before state update)\" matched the expected class and the expected line 17"
-        },
-        {
-          "name": "04-force",
-          "status": "ok",
-          "expectedBug": "None",
-          "expectedLine": "n/a",
-          "findingCount": 0,
-          "score": 1,
-          "falseAlarms": 0,
-          "falseAlarmBugs": [],
-          "matchedFindingBug": null,
-          "matchedFindingLine": null,
-          "reason": "control case: no findings reported, which is the expected output"
-        },
-        {
-          "name": "05-vault",
-          "status": "ok",
-          "expectedBug": "Sensitive data stored in a private state variable",
-          "expectedLine": "6",
-          "findingCount": 1,
-          "score": 1,
-          "falseAlarms": 0,
-          "falseAlarmBugs": [],
-          "matchedFindingBug": "Password stored on-chain (private does not hide data)",
-          "matchedFindingLine": 6,
-          "reason": "\"Password stored on-chain (private does not hide data)\" matched the expected class and the expected line 6"
-        },
-        {
-          "name": "06-telephone",
-          "status": "ok",
-          "expectedBug": "Authorization based on tx.origin",
-          "expectedLine": "12",
-          "findingCount": 1,
-          "score": 1,
-          "falseAlarms": 0,
-          "falseAlarmBugs": [],
-          "matchedFindingBug": "Authorization using tx.origin (phishing vulnerability)",
-          "matchedFindingLine": 12,
-          "reason": "\"Authorization using tx.origin (phishing vulnerability)\" matched the expected class and the expected line 12"
-        },
-        {
-          "name": "07-delegation",
-          "status": "ok",
-          "expectedBug": "Unrestricted delegatecall with caller controlled data",
-          "expectedLine": "26",
-          "findingCount": 3,
-          "score": 1,
-          "falseAlarms": 1,
-          "falseAlarmBugs": [
-            "Untrusted delegate address set via constructor without validation"
-          ],
           "matchedFindingBug": "Unrestricted delegatecall allowing arbitrary function execution",
           "matchedFindingLine": 26,
           "reason": "\"Unrestricted delegatecall allowing arbitrary function execution\" matched the expected class and the expected line 26"
@@ -291,44 +294,44 @@
           "score": 1,
           "falseAlarms": 0,
           "falseAlarmBugs": [],
-          "matchedFindingBug": "Predictable randomness (using blockhash for outcome)",
+          "matchedFindingBug": "Predictable randomness using blockhash",
           "matchedFindingLine": 14,
-          "reason": "\"Predictable randomness (using blockhash for outcome)\" matched the expected class and the expected line 14"
+          "reason": "\"Predictable randomness using blockhash\" matched the expected class and the expected line 14"
         },
         {
           "name": "09-fallout",
           "status": "ok",
           "expectedBug": "Unprotected public function assigns ownership, contract has no constructor",
           "expectedLine": "13",
-          "findingCount": 3,
+          "findingCount": 4,
           "score": 1,
           "falseAlarms": 2,
           "falseAlarmBugs": [
-            "Missing allocation reset after transfer (allows repeated withdrawals)",
-            "Denial‑of‑service risk: sendAllocation uses .transfer which reverts if the recipient contract rejects ether"
+            "sendAllocation does not reset the allocation after transfer, allowing repeated withdrawals",
+            "Potential denial‑of‑service: transfer can revert if the recipient’s fallback uses >2300 gas, blocking other withdrawals"
           ],
-          "matchedFindingBug": "Incorrect constructor name (owner can be taken over)",
+          "matchedFindingBug": "Missing constructor (function Fal1out is not a constructor)",
           "matchedFindingLine": 13,
-          "reason": "\"Incorrect constructor name (owner can be taken over)\" matched the expected class and the expected line 13"
+          "reason": "\"Missing constructor (function Fal1out is not a constructor)\" matched the expected class and the expected line 13"
         },
         {
           "name": "10-fallback",
           "status": "ok",
           "expectedBug": "Ownership transfer in the receive function bypasses the intended access control",
           "expectedLine": "36",
-          "findingCount": 2,
+          "findingCount": 1,
           "score": 1,
           "falseAlarms": 0,
           "falseAlarmBugs": [],
-          "matchedFindingBug": "Ownership takeover via receive fallback",
+          "matchedFindingBug": "Ownership takeover via receive() – any address that has a non‑zero contribution can become the contract owner by sending a plain ether transfer",
           "matchedFindingLine": 36,
-          "reason": "\"Ownership takeover via receive fallback\" matched the expected class and the expected line 36"
+          "reason": "\"Ownership takeover via receive() – any address that has a non‑zero contribution can become the contract owner by sending a plain ether transfer\" matched the expected class and the expected line 36"
         }
       ]
     }
   },
   "change": {
     "totalScore": 0.5,
-    "totalFalseAlarms": -3
+    "totalFalseAlarms": 2
   }
 }

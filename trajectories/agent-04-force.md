@@ -9,7 +9,7 @@ survives reaches the findings below.
 - max output tokens: 4096
 - source: api
 - status: ok
-- elapsed: 9.13 s
+- elapsed: 8.75 s
 - prompt tokens: 182
 - output tokens: 68
 - candidates from pass 1: 0

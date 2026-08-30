@@ -90,12 +90,19 @@ A successful run exits 0 even if individual cases failed, because a failed case 
 This is what the end of a successful evaluation looks like:
 
 ```
-Baseline  8.5 / 10   false alarms: 10
-Agent     9.5 / 10   false alarms: 10
-Change    +1 score   false alarms: 0
+Baseline  9.5 / 10   false alarms: 9
+Agent     10 / 10    false alarms: 11
+Change    +0.5 score false alarms: +2
 ```
 
-Your numbers will not match exactly. The two stages disagreed on three cases out of ten across two runs at temperature 0, so expect the headline to move by up to a point in either direction. That is discussed in the README under Reliability.
+**Your numbers will not match exactly, and neither did mine.** I ran the whole thing three times with nothing changed between runs.
+
+|          | Run one              | Run two              | Run three           |
+| -------- | -------------------- | -------------------- | ------------------- |
+| Baseline | 8.5, 10 false alarms | 9.0, 11 false alarms | 9.5, 9 false alarms |
+| Agent    | 9.5, 10 false alarms | 9.5, 8 false alarms  | 10, 11 false alarms |
+
+The agent beat the baseline every time and never scored below 9.5. The baseline ranged from 8.5 to 9.5. Temperature 0 gets close to deterministic, not deterministic, and the provider may serve a different build of the same model ID over time. Expect the headline to move by up to a point. This is discussed in the README under Reliability.
 
 ## Versions
 
@@ -117,10 +124,12 @@ Measured on the run reported in the README, 30 August 2026.
 |                         | Baseline         | Agent            |
 | ----------------------- | ---------------- | ---------------- |
 | API calls for ten cases | 10               | 35               |
-| Wall clock              | 128s             | 389s             |
-| Prompt tokens           | 2,716            | 27,767           |
-| Output tokens           | 7,137            | 17,506           |
+| Wall clock              | 105s             | 339s             |
+| Prompt tokens           | 2,716            | 27,684           |
+| Output tokens           | 7,891            | 18,136           |
 | Money cost              | $0.00, free tier | $0.00, free tier |
+
+Earlier runs came out at 33 to 35 agent calls and 374 to 389 seconds. The agent's call count varies because it makes one call per candidate finding, and the number of candidates is not fixed.
 
 `npm run all` runs both stages plus the evaluation, so budget around nine minutes end to end on a first run. A second run costs nothing and finishes in about a second, because everything comes from `.cache/`.
 

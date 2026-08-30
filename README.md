@@ -71,7 +71,7 @@ Fixed before the first run, not chosen after seeing results.
 
 ### One change to the metrics, made after the baseline ran
 
-The baseline scored 8.5 out of 10 on the primary metric. One plain prompt nearly saturated it, leaving 1.5 points of headroom.
+The first baseline run scored 8.5 out of 10 on the primary metric. One plain prompt nearly saturated it, leaving 1.5 points of headroom.
 
 The same run produced 10 false alarms across 10 cases: 22 findings in total for 9 real vulnerabilities. Close to half the output was noise, and a reviewer reading that list cannot tell which entries matter without checking every one by hand.
 
@@ -123,9 +123,9 @@ One instruction in the verification prompt is worth pointing out before you read
 
 The agent gets more than the baseline does, and I would rather state the size of that than have someone work it out from the logs.
 
-The baseline made 10 API calls for ten contracts. The agent made 35: one per contract plus one per candidate finding. It used roughly four and a half times the tokens and took three times as long, 389 seconds against 128.
+The baseline makes 10 API calls for ten contracts. The agent makes one per contract plus one per candidate finding, which came to 35 calls on the run reported below, and 33 to 35 across every run. It uses around four times the tokens and takes three times as long, 339 seconds against 105.
 
-Both stages use the same model, the same temperature, the same pacing and the same output token ceiling, and both read the same instruction from the same file. The difference is call count, not model quality. Whether an extra 25 calls is worth half a point of real improvement is a fair question to put to this design, and I do not think the answer is obviously yes.
+Both stages use the same model, the same temperature, the same pacing and the same output token ceiling, and both read the same instruction from the same file. The difference is call count, not model quality. Whether an extra 25 calls is worth half a point is a fair question to put to this design, and I do not think the answer is obviously yes.
 
 ## How to run it
 
@@ -207,53 +207,70 @@ The cache is keyed on the case name, the model, the sampling settings and a hash
 
 Both stages run against the same ten cases and are scored by the same script, which never sees which stage produced the findings it is scoring.
 
-| Metric                           | Baseline    | Agent    | Change    |
-| -------------------------------- | ----------- | -------- | --------- |
-| Documented vulnerabilities found | 8.5 / 10    | 9.5 / 10 | +1.0      |
-| False alarms                     | 10          | 10       | 0         |
-| Total findings returned          | 22          | 22       | 0         |
-| API calls for ten cases          | 10          | 35       | +25       |
-| Wall clock                       | 128s        | 389s     | +261s     |
-| Tokens per contract              | 985         | 4,527    | +3,542    |
-| Human review time per contract   | 1 min 7 sec | 39 sec   | see below |
+| Metric                           | Baseline    | Agent   | Change    |
+| -------------------------------- | ----------- | ------- | --------- |
+| Documented vulnerabilities found | 9.5 / 10    | 10 / 10 | +0.5      |
+| False alarms                     | 9           | 11      | +2        |
+| Total findings returned          | 23          | 22      | −1        |
+| API calls for ten cases          | 10          | 35      | +25       |
+| Wall clock                       | 105s        | 339s    | +234s     |
+| Tokens per contract              | 1,061       | 4,582   | +3,521    |
+| Seconds per contract             | 10          | 34      | +24       |
+| Human review time per contract   | 1 min 7 sec | 34 sec  | see below |
 
-Both runs used `openai/gpt-oss-120b` at temperature 0. Every case in both stages returned parseable output and none failed.
+These are the numbers in `results/` as committed, and the ones in the video. Both stages used `openai/gpt-oss-120b` at temperature 0, on the same ten cases, scored by the same script. Every case in both stages returned parseable output and none failed.
 
-**On the human time row, do not read that as a time saving.** I timed myself on `06-telephone`, a sixteen line contract I had not studied. It took 1 minute 7 seconds and I found the bug correctly, which is 10 out of 10 on that case against the agent's 9.5 across the set. On a contract that size I am faster and more accurate than the tool I built.
+The agent got every case right. The baseline missed half a point on `10-fallback`, citing the function header instead of the assignment inside it, and the agent got that one back.
+
+False alarms went the wrong way, up by two, and I want to be precise about why. **Verification rejected three candidates and added none.** The increase came from the finding pass, which returned 25 candidates that run against the baseline's 23. The two extra false alarms are on `01-reentrance` and `09-fallout`, where the finder simply reported more things than the baseline had. The verifier is not what put them there.
+
+**Do not read the human time row as a time saving.** I timed myself on `06-telephone`, a sixteen line contract I had not studied. It took 1 minute 7 seconds and I found the bug correctly. On a contract that size I am about as fast as the tool and I do not produce eleven false alarms.
 
 That number is a floor, not a benchmark. It is one sample. I assembled the answer key for this set, so I know these contracts better than any stranger would, and they are small teaching examples rather than production code. An expert reading a tiny familiar contract is close to the fastest this task ever gets.
 
 The case for something like Argus does not rest on beating that. It rests on contracts that run to hundreds of lines, on reviewers who did not write the code, and on the seventh review of the day rather than the first. None of that is what I measured here, so I am not going to claim it.
 
-The score went up by a point. The false alarm count did not move at all, and that is the part worth reading closely, because cutting false alarms was the whole reason I built the verification pass.
+### I ran this three times, and you should see all three
 
-### Where the extra point actually came from
+Nothing changed between the runs. Same prompts, same model, same temperature, same ten cases.
 
-I want to split this honestly, because the headline number flatters the design.
+|                            | Run one      | Run two      | Run three, recorded |
+| -------------------------- | ------------ | ------------ | ------------------- |
+| Baseline score             | 8.5 / 10     | 9.0 / 10     | 9.5 / 10            |
+| **Agent score**            | **9.5 / 10** | **9.5 / 10** | **10 / 10**         |
+| Baseline false alarms      | 10           | 11           | 9                   |
+| Agent false alarms         | 10           | 8            | 11                  |
+| Candidates from the finder | 25           | 23           | 25                  |
+| Rejected by the verifier   | 3            | 4            | 3                   |
+| Lines corrected            | 2            | 6            | 4                   |
 
-| Case          | Baseline           | Agent pass 1       | After verification        |
-| ------------- | ------------------ | ------------------ | ------------------------- |
-| 01-reentrance | 0.5, cited line 20 | 1.0, cited line 21 | 1.0, confirmed unchanged  |
-| 05-vault      | 0.5, cited line 10 | 1.0, cited line 6  | 1.0, confirmed unchanged  |
-| 10-fallback   | 1.0, cited line 36 | 0.5, cited line 34 | 1.0, corrected back to 36 |
+Two things hold across all three, and one does not.
 
-Cases 01 and 05 improved before verification ever ran. Same prompt, same model, same temperature, different answer. Verification looked at both and confirmed them without changing anything.
+**The agent beat the baseline every time**, by a point, then half a point, then half a point. Three runs, same direction, never once behind. That is the claim I am willing to make.
 
-Case 10 went the other way. Pass 1 did worse than the baseline, pointing at the function header instead of the assignment inside it. Verification caught that and put it back.
+**The agent never scored below 9.5** while the baseline ranged from 8.5 to 9.5. The verified stage is the steadier one.
 
-So pass 1 on its own would have scored 9.0. Verification took it to 9.5. Half the improvement is run to run variance and half is the design. I would rather write that down than let the +1 stand unexplained.
+**The false alarm effect does not hold.** Flat, then down three, then up two. Verification rejected three or four candidates every run and never added one, so the number moving in both directions is the finding pass varying underneath it, not the filter failing. On this much evidence I cannot claim verification reduces false alarms, and I am not going to.
 
-### What verification did to the false alarms
+Ten cases is small enough that a couple of coin flips move the headline by half a point. Treat any single number here with that in mind.
 
-It rejected three candidates out of twenty three. Two were clean kills. On `03-king` it threw out a reentrancy claim because `transfer` forwards only 2300 gas, which is correct. On `08-coinflip` it threw out a claim that blockhash returns zero past 256 blocks, correctly pointing out that `block.number - 1` is always inside the window. That took case 08 from one false alarm to none.
+### Where the difference came from, run by run
 
-The count stayed at 10 anyway, because pass 1 returned 25 candidates this run against the baseline's 22. The filter worked. Pass 1 outran it.
+**Run one.** Three cases moved and only one because of the design. `01-reentrance` and `05-vault` improved before verification ran at all, and verification confirmed both without changing anything. `10-fallback` went the other way: the finder did worse than the baseline, pointing at the function header instead of the assignment, and verification caught it and put it back. The finder alone would have scored 9.0. Verification took it to 9.5.
 
-**Reliability.** Temperature is pinned to 0 and the model is pinned in `lib/llm.js`, and the two runs still disagreed on three cases out of ten. Two of those disagreements helped my score and one hurt it. Temperature 0 gets you close to deterministic, not deterministic, and a ten case set is small enough that a couple of coin flips move the headline by a full point. Any single number here should be read with that in mind.
+**Run two.** The score moved on `07-delegation`, with nothing rejected on that case, so the correction there was a line rather than a deletion. False alarms fell from 11 to 8, with `03-king`, `05-vault` and `08-coinflip` cleaned outright.
+
+**Run three, the recorded one.** The score moved on `10-fallback` again, the same case verification rescued in run one, and again from a line rather than a deletion. Verification also dropped two candidates on `08-coinflip` and one on `10-fallback`. False alarms rose on `01-reentrance` and `09-fallout`, both because the finder returned more candidates there than the baseline had, not because anything was let through.
+
+**Reliability.** Temperature is pinned to 0 and the model is pinned in `lib/llm.js`, and three runs still produced three different baselines. Temperature 0 gets you close to deterministic, not deterministic, and the provider may serve a different build of the same model ID over time. That is why all three runs are reported here rather than the best one.
 
 The complete per case table, including every case both stages got wrong, is in `results/comparison.md`. Nothing here is reported without that table behind it.
 
-**Hardest case.** `07-delegation`, and not for the reason I expected. Pass 1 returned three candidates for it and the verifier rejected the first one, "Unrestricted delegatecall to user controlled address", on the grounds that the delegate address is fixed in the constructor rather than supplied by the caller. That reasoning is correct on its own terms. But the expected answer in my key is "Unrestricted delegatecall with caller controlled data", which is nearly the same sentence, and the flaw both were pointing at is the same flaw. The case only kept its full point because a second candidate happened to describe the same bug in different words. On a set with one candidate per case I would have lost the point to a wording dispute.
+**Hardest case.** `07-delegation`, and it behaved differently in every run, which is why it is the interesting one.
+
+In run one the finder returned three candidates for it and the verifier rejected the first, "Unrestricted delegatecall to user controlled address", on the grounds that the delegate address is fixed in the constructor rather than supplied by the caller. That reasoning is correct on its own terms. But the expected answer in my key is "Unrestricted delegatecall with caller controlled data", nearly the same sentence, and the flaw both were pointing at is the same flaw. The case kept its full point only because a second candidate happened to describe the same bug in different words. On a set with one candidate per case, that point was gone.
+
+In run two the baseline scored 0.5 there and the agent scored 1.0. In run three both scored a full point with nothing rejected. Same case, same code, three different paths through it. That is what a small evaluation set looks like when the thing being measured is not deterministic, and it is why the failure mode below matters more to me than the score.
 
 ## Improvement Changelog
 
@@ -263,9 +280,9 @@ The complete per case table, including every case both stages got wrong, is in `
 
 The verifier judges the wording of a claim, not the flaw the claim is pointing at.
 
-`07-delegation` is where I saw it plainly. Pass 1 returned "Unrestricted delegatecall to user controlled address" at line 26. The verifier rejected it, reasoning that the delegate address is set once in the constructor and is not controlled by the caller. That is true. But the bug at line 26 is real, it is the one in my answer key, and my key describes it as "Unrestricted delegatecall with caller controlled data". Caller controlled data, not caller controlled address. One word off, same flaw, deleted.
+`07-delegation` in the first run is where I saw it plainly. Pass one returned "Unrestricted delegatecall to user controlled address" at line 26. The verifier rejected it, reasoning that the delegate address is set once in the constructor and is not controlled by the caller. That is true. But the bug at line 26 is real, it is the one in my answer key, and my key describes it as "Unrestricted delegatecall with caller controlled data". Caller controlled data, not caller controlled address. One word off, same flaw, deleted.
 
-The case survived on 1.0 only because pass 1 happened to return a second candidate describing the same bug in different words. Had it returned one candidate, that point was gone, and the trajectory would have shown a verifier confidently explaining why a real vulnerability was not a vulnerability.
+The case survived on 1.0 only because pass one happened to return a second candidate describing the same bug in different words. Had it returned one candidate, that point was gone, and the trajectory would have shown a verifier confidently explaining why a real vulnerability was not a vulnerability.
 
 This is worse than it sounds, because it fails quietly. A rejection leaves nothing in the output. Nobody reading the final findings would know a correct one had been deleted, or why. I only found it because the trajectory logs record every rejection with its reason.
 
@@ -277,7 +294,7 @@ My verification prompt told the model to reject a claim whose stated mechanism d
 
 The fix is not a better rule, it is a different question. I collapsed two judgements into one verdict: does this flaw exist, and is this claim worded accurately. Those need to be asked separately, because only the first one should be allowed to delete anything. The second should downgrade a finding or rewrite it, never remove it.
 
-So the rule I am taking out of this: never let a verifier delete on a wording judgement. Give it the power to correct, to downgrade, to flag for a human. Deletion should require the flaw itself to be absent from the code, not the sentence describing it to be imprecise. I already gave the verifier the power to correct a line and not to invent findings, and both of those constraints held perfectly across thirty five calls. I just drew the line in the wrong place on the one that mattered.
+So the rule I am taking out of this: never let a verifier delete on a wording judgement. Give it the power to correct, to downgrade, to flag for a human. Deletion should require the flaw itself to be absent from the code, not the sentence describing it to be imprecise. I already gave the verifier the power to correct a line and not to invent findings, and both of those constraints held perfectly across both runs and every call in them. I just drew the line in the wrong place on the one that mattered.
 
 ## Scope and safety
 

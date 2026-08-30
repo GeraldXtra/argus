@@ -5,9 +5,9 @@
 - max output tokens: 4096
 - source: api
 - status: ok
-- elapsed: 4.94 s
+- elapsed: 2.93 s
 - prompt tokens: 296
-- output tokens: 737
+- output tokens: 945
 - findings: 3
 
 ## Prompt sent
@@ -54,19 +54,19 @@ contract Reentrance {
 ```json
 [
   {
-    "bug": "Reentrancy",
+    "bug": "Reentrancy – external call is made before the user's balance is updated",
     "line": 21,
     "severity": "High"
   },
   {
-    "bug": "Unchecked call result / missing revert on failed call",
-    "line": 21,
+    "bug": "Failed call result is ignored – the contract does not revert when `call` returns false",
+    "line": 22,
     "severity": "Medium"
   },
   {
-    "bug": "Missing accounting for direct ether transfers (receive fallback)",
-    "line": 29,
-    "severity": "Low"
+    "bug": "Use of low‑level `call` forwarding all gas – enables re‑entrancy and makes the contract vulnerable to gas‑grief attacks",
+    "line": 21,
+    "severity": "Medium"
   }
 ]
 ```

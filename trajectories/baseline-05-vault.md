@@ -5,10 +5,10 @@
 - max output tokens: 4096
 - source: api
 - status: ok
-- elapsed: 23.47 s
+- elapsed: 9.55 s
 - prompt tokens: 203
-- output tokens: 409
-- findings: 2
+- output tokens: 477
+- findings: 3
 
 ## Prompt sent
 
@@ -46,7 +46,12 @@ contract Vault {
     "severity": "High"
   },
   {
-    "bug": "Front‑running / replay attack: password is passed in clear in a public transaction",
+    "bug": "Password passed as clear‑text function argument (exposed in transaction calldata, vulnerable to front‑running)",
+    "line": 13,
+    "severity": "Medium"
+  },
+  {
+    "bug": "Missing access control on unlock function (anyone can call it)",
     "line": 13,
     "severity": "Medium"
   }

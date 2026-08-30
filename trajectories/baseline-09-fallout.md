@@ -5,10 +5,10 @@
 - max output tokens: 4096
 - source: api
 - status: ok
-- elapsed: 11.25 s
+- elapsed: 10.77 s
 - prompt tokens: 334
-- output tokens: 956
-- findings: 3
+- output tokens: 944
+- findings: 2
 
 ## Prompt sent
 
@@ -60,21 +60,18 @@ contract Fallout {
 ## Reply received
 
 ````text
+```json
 [
   {
-    "bug": "Incorrect constructor name allowing anyone to become owner",
+    "bug": "Incorrect constructor name (function Fal1out) – not recognized as constructor, allowing anyone to call it and become owner",
     "line": 13,
     "severity": "high"
   },
   {
-    "bug": "Allocation not cleared after transfer, enabling repeated withdrawals (double‑spend)",
-    "line": 29,
-    "severity": "high"
-  },
-  {
-    "bug": "Use of `transfer` can cause denial‑of‑service if the recipient’s fallback reverts or exceeds gas stipend",
-    "line": 29,
-    "severity": "low"
+    "bug": "sendAllocation does not reset the allocation after transfer, enabling repeated withdrawals of the same amount",
+    "line": 27,
+    "severity": "critical"
   }
 ]
+```
 ````

@@ -5,10 +5,10 @@
 - max output tokens: 4096
 - source: api
 - status: ok
-- elapsed: 9.57 s
+- elapsed: 9.98 s
 - prompt tokens: 190
-- output tokens: 313
-- findings: 1
+- output tokens: 541
+- findings: 3
 
 ## Prompt sent
 
@@ -39,9 +39,19 @@ contract Telephone {
 ````text
 [
   {
-    "bug": "Authorization using tx.origin (phishing vulnerability)",
+    "bug": "Authorization bypass using tx.origin",
     "line": 12,
-    "severity": "high"
+    "severity": "High"
+  },
+  {
+    "bug": "Missing proper access control (any caller can change owner via a contract)",
+    "line": 12,
+    "severity": "High"
+  },
+  {
+    "bug": "No validation that the new owner address is non‑zero",
+    "line": 13,
+    "severity": "Medium"
   }
 ]
 ````

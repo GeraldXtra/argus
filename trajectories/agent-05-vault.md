@@ -9,14 +9,14 @@ survives reaches the findings below.
 - max output tokens: 4096
 - source: api
 - status: ok
-- elapsed: 35.81 s
-- prompt tokens: 1942
-- output tokens: 1262
+- elapsed: 28.22 s
+- prompt tokens: 1947
+- output tokens: 806
 - candidates from pass 1: 2
 - exact duplicates dropped: 0
 - candidates verified: 2
-- findings kept: 1
-- candidates dropped: 1
+- findings kept: 2
+- candidates dropped: 0
 
 ## Pass 1 — find
 
@@ -56,9 +56,9 @@ contract Vault {
     "severity": "high"
   },
   {
-    "bug": "No access control on unlock function (anyone can call it)",
+    "bug": "Password passed as plain argument, visible in transaction data (front‑running / replay risk)",
     "line": 13,
-    "severity": "medium"
+    "severity": "high"
   }
 ]
 ````
@@ -66,7 +66,7 @@ contract Vault {
 ### Candidates parsed from that reply: 2
 
 1. Password stored on-chain (private does not hide data) — line 6 — severity high
-2. No access control on unlock function (anyone can call it) — line 13 — severity medium
+2. Password passed as plain argument, visible in transaction data (front‑running / replay risk) — line 13 — severity high
 
 ## Pass 2 — verify, one call per candidate
 
@@ -182,7 +182,7 @@ every other verdict.
 {
   "verdict": "confirmed",
   "corrected_line": null,
-  "reason": "The private password variable is stored on-chain and can be read, making the password exposed despite the private keyword."
+  "reason": "The private state variable `password` is stored on-chain and can be read by anyone, exposing the secret."
 }
 ````
 
@@ -192,10 +192,10 @@ every other verdict.
 
 - verdict: confirmed
 - corrected_line: null
-- reason: The private password variable is stored on-chain and can be read, making the password exposed despite the private keyword.
+- reason: The private state variable `password` is stored on-chain and can be read by anyone, exposing the secret.
 - outcome: kept
 
-### Candidate 2 of 2 — No access control on unlock function (anyone can call it) — line 13 — severity medium
+### Candidate 2 of 2 — Password passed as plain argument, visible in transaction data (front‑running / replay risk) — line 13 — severity high
 
 #### Verification prompt sent
 
@@ -208,7 +208,7 @@ second look. You are not reviewing the contract for anything else.
 
 ## The claim under test
 
-- bug: No access control on unlock function (anyone can call it)
+- bug: Password passed as plain argument, visible in transaction data (front‑running / replay risk)
 - line: 13
 
 ## The lines the claim points at
@@ -304,19 +304,19 @@ every other verdict.
 #### Reply received
 
 ````text
-{ "verdict": "rejected", "corrected_line": null, "reason": "The function is public but correctly gated by a password check, so missing access control is not a flaw." }
+{"verdict":"confirmed","corrected_line":null,"reason":"The unlock function takes the password as a plain argument, exposing it in transaction calldata."}
 ````
 
 #### Decision
 
-**DROPPED — rejected by the verifier**
+**KEPT — confirmed, unchanged**
 
-- verdict: rejected
+- verdict: confirmed
 - corrected_line: null
-- reason: The function is public but correctly gated by a password check, so missing access control is not a flaw.
-- outcome: dropped
+- reason: The unlock function takes the password as a plain argument, exposing it in transaction calldata.
+- outcome: kept
 
-## Final findings: 1
+## Final findings: 2
 
 This is the array written to results/agent.json for this case.
 
@@ -325,6 +325,11 @@ This is the array written to results/agent.json for this case.
   {
     "bug": "Password stored on-chain (private does not hide data)",
     "line": 6,
+    "severity": "high"
+  },
+  {
+    "bug": "Password passed as plain argument, visible in transaction data (front‑running / replay risk)",
+    "line": 13,
     "severity": "high"
   }
 ]
